@@ -1,6 +1,8 @@
 ---
 import { hubs } from '../data/services';
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { SITE } from '../data/site';
 const path = Astro.url.pathname;
 const blurb: Record<string, string> = {
   'ai-development': 'Agents, chatbots and LLM apps',
@@ -10,9 +12,15 @@ const blurb: Record<string, string> = {
   'digital-marketing': 'SEO, AEO, PPC and LinkedIn',
 };
 ---
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <span>AI · Software · Automation · GTM · Marketing</span>
+    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+  </div>
+</div>
 <header class="site-header">
   <div class="wrap nav">
-    <a href="/" class="logo" aria-label="HK Softech home"><span class="logo-mark">HK</span><span class="logo-word">Softech</span></a>
+    <Logo />
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
       <nav aria-label="Main" id="main-nav" class="main-nav">
         <ul class="nav-list">
@@ -36,7 +44,7 @@ const blurb: Record<string, string> = {
           </li>
           <li><a href="/blog/" class:list={[{ active: path.startsWith('/blog') }]}>Insights</a></li>
           <li><a href="/about/" class:list={[{ active: path === '/about/' }]}>About</a></li>
-          <li class="nav-cta"><a href="/contact/" class="btn btn-sm">Book a call</a></li>
+          <li class="nav-cta"><a href="/contact/" class="btn btn-sm">Start a project</a></li>
         </ul>
       </nav>
   </div>

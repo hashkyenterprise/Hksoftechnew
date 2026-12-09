@@ -1,12 +1,13 @@
 ---
 import { hubs } from '../data/services';
 import { SITE } from '../data/site';
+import Logo from './Logo.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-brand">
-      <a href="/" class="logo"><span class="logo-mark">HK</span><span class="logo-word">Softech</span></a>
+      <Logo tone="paper" />
       <p>{SITE.tagline}.</p>
       <a class="btn btn-light btn-sm" href="/contact/">Book a 30-minute call</a>
     </div>
