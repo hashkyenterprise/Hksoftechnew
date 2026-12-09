@@ -3,12 +3,14 @@
 // Rules: describe only what was built. No invented metrics or quotes.
 // Client company names are withheld by default (SHOW_CLIENT_NAMES) until
 // Hasan confirms each client is happy to be named.
-export const SHOW_CLIENT_NAMES = false;
+export const SHOW_CLIENT_NAMES = true; // Hasan approved 2026-12-10, except Albatha (keep anonymous)
 
 export type Work = {
   slug: string;
   title: string;
   client?: string; // shown only if SHOW_CLIENT_NAMES
+  country?: string;
+  image?: string; // /work/<slug>.webp, real screenshot of the delivered product
   sector: string;
   kind: 'Platform' | 'Interactive prototype' | 'Website' | 'Mobile app' | 'Data migration';
   year: string;
@@ -30,6 +32,8 @@ const MKT = { label: 'Digital marketing', href: '/services/digital-marketing/' }
 export const work: Work[] = [
   {
     slug: 'behavioral-health-observation-platform',
+    image: '/work/behavioral-health-observation-platform.webp',
+    client: 'MedFlow',
     title: 'Patient safety observation platform for behavioral health hospitals',
     sector: 'Healthcare',
     kind: 'Platform',
@@ -39,7 +43,7 @@ export const work: Work[] = [
     challenge:
       'Behavioral health units run frequent, timed safety checks on patients, traditionally recorded on paper. Paper makes missed or late checks hard to spot and reporting slow, and each hospital needs its own users and data.',
     built: [
-      'Digital workflows for 5-minute safety checks, 12-minute observation rounds and one-to-one (1:1) observations',
+      'Digital workflows for 5-minute safety checks, 15-minute observation rounds and one-to-one (1:1) observations',
       'Multi-tenant design: several hospitals on one platform with isolated data and user management',
       'Role-based dashboards for administrators, nurses, technicians and supervisors',
       'Reporting on completed observations for oversight and audits',
@@ -51,6 +55,8 @@ export const work: Work[] = [
   },
   {
     slug: 'home-care-operations-suite',
+    image: '/work/home-care-operations-suite.webp',
+    client: 'QSP Core Solutions',
     title: 'Home care operations suite with EVV and service notes',
     sector: 'Healthcare',
     kind: 'Interactive prototype',
@@ -72,7 +78,10 @@ export const work: Work[] = [
   },
   {
     slug: 'client-visits-billing-portal',
-    title: 'Client journey, visits and billing operations portal',
+    image: '/work/client-visits-billing-portal.webp',
+    client: 'Compass Drug Screening of West Michigan',
+    country: 'United States',
+    title: 'Client journey, visits and billing portal for a drug screening provider',
     sector: 'Healthcare',
     kind: 'Interactive prototype',
     year: '2026',
@@ -91,7 +100,10 @@ export const work: Work[] = [
   },
   {
     slug: 'payments-review-desk',
-    title: 'Payments review and billing desk',
+    image: '/work/payments-review-desk.webp',
+    client: 'Compass Drug Screening of West Michigan',
+    country: 'United States',
+    title: 'Payments review and billing desk for a drug screening provider',
     sector: 'Healthcare',
     kind: 'Interactive prototype',
     year: '2026',
@@ -109,6 +121,9 @@ export const work: Work[] = [
   },
   {
     slug: 'hr-consultancy-client-portal',
+    image: '/work/hr-consultancy-client-portal.webp',
+    client: 'Mitchell HR Partners',
+    country: 'United Kingdom',
     title: 'Client portal for an HR and employment law consultancy',
     sector: 'Professional services',
     kind: 'Interactive prototype',
@@ -167,6 +182,8 @@ export const work: Work[] = [
   },
   {
     slug: 'field-service-management-saas',
+    image: '/work/field-service-management-saas.webp',
+    client: 'FieldPro',
     title: 'Field service management SaaS for trade businesses',
     sector: 'Field services',
     kind: 'Interactive prototype',
@@ -188,6 +205,7 @@ export const work: Work[] = [
   },
   {
     slug: 'multi-branch-pet-services-platform',
+    client: 'Pawsitive Hub',
     title: 'Multi-branch pet services booking and management platform',
     sector: 'Consumer services',
     kind: 'Interactive prototype',
@@ -208,7 +226,10 @@ export const work: Work[] = [
   },
   {
     slug: 'security-guard-performance-app',
-    title: 'Gamified performance and learning app for security guards',
+    image: '/work/security-guard-performance-app.webp',
+    client: 'ABRE Facilities Management',
+    country: 'United Arab Emirates',
+    title: 'Gamified performance and learning app for security guards in Dubai',
     sector: 'Security services',
     kind: 'Mobile app',
     year: '2026',
@@ -227,6 +248,8 @@ export const work: Work[] = [
   },
   {
     slug: 'real-estate-transaction-portal',
+    client: 'TransactPro',
+    image: '/work/real-estate-transaction-portal.webp',
     title: 'Real estate transaction and document management portal',
     sector: 'Real estate',
     kind: 'Interactive prototype',
@@ -246,6 +269,8 @@ export const work: Work[] = [
   },
   {
     slug: 'luxury-menswear-storefront',
+    image: '/work/luxury-menswear-storefront.webp',
+    client: 'White Pigeon',
     title: 'Editorial storefront for a luxury menswear brand',
     sector: 'E-commerce',
     kind: 'Interactive prototype',
@@ -264,16 +289,20 @@ export const work: Work[] = [
   },
   {
     slug: 'ecommerce-redesign',
-    title: 'Visual-first redesign of a curated e-commerce store',
+    image: '/work/ecommerce-redesign.webp',
+    client: 'Alf Mabrook',
+    country: 'United Arab Emirates',
+    title: 'Redesign of a gift store for Hajj, Umrah and celebrations',
     sector: 'E-commerce',
     kind: 'Website',
     year: '2026',
     summary:
-      'A redesigned storefront that puts product imagery first and makes the range easier to browse.',
+      'A redesigned storefront for curated gifts for Hajj, Umrah, Khatam al-Quran and other milestone moments, with product imagery first and shopping by occasion.',
     challenge:
       'The existing store made it hard to see the product range at a glance, so browsing felt slow.',
     built: [
       'Modern, visual-first layout centred on product imagery',
+      'Shopping by occasion, so customers find the right gift faster',
       'Clearer navigation across the main product categories',
       'Responsive storefront for mobile and desktop',
     ],
@@ -282,6 +311,9 @@ export const work: Work[] = [
   },
   {
     slug: 'restaurant-launch-page',
+    image: '/work/restaurant-launch-page.webp',
+    client: 'Fig & Olive',
+    country: 'United Arab Emirates',
     title: 'Launch page for a fine dining restaurant in Sharjah',
     sector: 'Hospitality',
     kind: 'Website',

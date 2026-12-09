@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTA from '../../components/CTA.astro';
-import { work } from '../../data/work';
+import { work, SHOW_CLIENT_NAMES } from '../../data/work';
 import { breadcrumbSchema } from '../../data/schema';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Work', href: '/work/' }];
 const sectors = [...new Set(work.map((w) => w.sector))];
@@ -16,21 +16,22 @@ const sectors = [...new Set(work.map((w) => w.sector))];
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
       <h1>Our work</h1>
-      <p class="lede">{work.length} projects across {sectors.length} sectors: SaaS platforms, operations portals, HR systems, mobile apps and storefronts. Each one starts from a real operational problem.</p>
+      <p class="lede">{work.length} projects for clients in the United States, the United Kingdom, the UAE and beyond, across {sectors.length} sectors: SaaS platforms, operations portals, HR systems, mobile apps and storefronts. Each one starts from a real operational problem.</p>
     </div>
   </section>
   <div class="wrap content" style="padding-top:56px">
     <div class="cards">
       {work.map((w) => (
         <a class="card" href={`/work/${w.slug}/`}>
-          <p class="work-meta">{w.sector} · {w.kind}</p>
+          {w.image && <img class="card-shot" src={w.image} alt="" loading="lazy" width="1600" />}
+              <p class="work-meta">{SHOW_CLIENT_NAMES && w.client ? `${w.client} · ` : ''}{w.sector}</p>
           <h2 class="h3">{w.title}</h2>
           <p>{w.summary}</p>
           <span class="more">Read the case study</span>
         </a>
       ))}
     </div>
-    <p class="muted small" style="margin-top:24px">Client names are withheld to respect confidentiality. Some projects are interactive prototypes: complete, clickable products used to agree every workflow with the client before back-end build.</p>
+    <p class="muted small" style="margin-top:24px">Some client names are withheld at the client’s request. Some projects are interactive prototypes: complete, clickable products used to agree every workflow with the client before back-end build.</p>
   </div>
   <CTA />
 </Base>

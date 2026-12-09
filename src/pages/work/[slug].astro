@@ -31,11 +31,19 @@ const schema = {
   <section class="page-hero dark">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
-      <p class="eyebrow">Case study · {w.sector}</p>
+      <p class="eyebrow">Case study · {SHOW_CLIENT_NAMES && w.client ? `${w.client} · ` : ''}{w.sector}</p>
       <h1>{w.title}</h1>
       <p class="lede">{w.summary}</p>
     </div>
   </section>
+  {w.image && (
+    <div class="wrap">
+      <figure class="work-shot">
+        <img src={w.image} alt={`Screenshot of ${SHOW_CLIENT_NAMES && w.client ? w.client + ': ' : ''}${w.title}`} width="1600" loading="eager" />
+        <figcaption>Screenshot of the delivered {w.kind.toLowerCase()}.</figcaption>
+      </figure>
+    </div>
+  )}
   <div class="wrap content two-col">
     <div class="main-col">
       <section>
@@ -61,6 +69,7 @@ const schema = {
         <div class="cards">
           {others.map((o) => (
             <a class="card" href={`/work/${o.slug}/`}>
+              {o.image && <img class="card-shot" src={o.image} alt="" loading="lazy" width="1600" />}
               <p class="work-meta">{o.sector} · {o.kind}</p>
               <h3>{o.title}</h3>
               <span class="more">Read the case study</span>
@@ -74,6 +83,7 @@ const schema = {
         <h2 class="h4">Project facts</h2>
         <dl class="facts">
           {SHOW_CLIENT_NAMES && w.client && (<><dt>Client</dt><dd>{w.client}</dd></>)}
+          {w.country && (<><dt>Country</dt><dd>{w.country}</dd></>)}
           <dt>Sector</dt><dd>{w.sector}</dd>
           <dt>Deliverable</dt><dd>{w.kind}</dd>
           <dt>Year</dt><dd>{w.year}</dd>

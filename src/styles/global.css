@@ -253,3 +253,8 @@ a.card:hover h3 { color: var(--signal-text); }
 .about-stats span { color: var(--ink-3); font-size: 0.96rem; }
 .two-col-even { display: grid; gap: 32px; }
 @media (min-width: 900px) { .two-col-even { grid-template-columns: 1fr 1.4fr; gap: 64px; } }
+.work-shot { margin: 40px 0 0; border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); background: #fff; }
+.work-shot img { display: block; width: 100%; height: auto; }
+.work-shot figcaption { padding: 10px 16px; font-size: 0.85rem; color: var(--ink-3); border-top: 1px solid var(--line); }
+.card-shot { display: block; width: calc(100% + 60px); max-width: none; margin: -30px -30px 20px; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+@media (max-width: 640px) { .card-shot { width: calc(100% + 52px); margin: -26px -26px 18px; } }

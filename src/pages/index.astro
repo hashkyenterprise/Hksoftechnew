@@ -1,5 +1,5 @@
 ---
-import { work } from '../data/work';
+import { work, SHOW_CLIENT_NAMES } from '../data/work';
 const featured = ['behavioral-health-observation-platform', 'career-development-platform', 'field-service-management-saas'].map((s) => work.find((w) => w.slug === s)!);
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
@@ -111,7 +111,8 @@ const website = {
         <div class="cards">
           {featured.map((w) => (
             <a class="card" href={`/work/${w.slug}/`}>
-              <p class="work-meta">{w.sector} · {w.kind}</p>
+              {w.image && <img class="card-shot" src={w.image} alt="" loading="lazy" width="1600" />}
+              <p class="work-meta">{SHOW_CLIENT_NAMES && w.client ? `${w.client} · ` : ''}{w.sector}</p>
               <h3>{w.title}</h3>
               <p>{w.summary}</p>
               <span class="more">Read the case study</span>
