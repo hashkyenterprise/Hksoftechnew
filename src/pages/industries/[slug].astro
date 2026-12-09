@@ -1,0 +1,21 @@
+---
+import ServicePage from '../../components/ServicePage.astro';
+import { industries, type Industry } from '../../data/industries';
+import { findHub } from '../../data/services';
+
+export function getStaticPaths() {
+  return industries.map((i) => ({ params: { slug: i.slug }, props: { ind: i } }));
+}
+const { ind } = Astro.props as { ind: Industry };
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Industries', href: '/industries/' },
+  { name: ind.name, href: `/industries/${ind.slug}/` },
+];
+const children = ind.services.map(({ hub, sub }) => {
+  const h = findHub(hub)!;
+  const p = sub ? h.subs.find((s) => s.slug === sub)! : h;
+  return { name: p.name, href: sub ? `/services/${hub}/${sub}/` : `/services/${hub}/`, text: p.intro };
+});
+---
+<ServicePage page={ind} crumbs={crumbs} children={children} childrenHeading="Services that fit" />

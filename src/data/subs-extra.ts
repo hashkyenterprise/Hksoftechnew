@@ -1,0 +1,581 @@
+// Sub-service pages added in the December 2026 expansion.
+// Each page targets one distinct search intent. Same rule as services.ts:
+// no client results, numbers or testimonials unless real and approved.
+import type { Page } from './services';
+import { process } from './shared';
+
+export const extraSubs: Record<string, Page[]> = {
+  'ai-development': [
+    {
+      slug: 'chatbots',
+      name: 'Custom AI chatbots',
+      title: 'Custom AI Chatbot Development for Business | HK Softech',
+      description:
+        'Custom AI chatbots that answer from your own documents and data, hand off to a human when unsure, and plug into your website, Slack or help desk.',
+      h1: 'Custom AI chatbot development',
+      intro:
+        'A chatbot is only useful if its answers are right. We build assistants that answer from your approved content, say when they do not know, and pass the conversation to a person when it matters.',
+      answer:
+        'Custom AI chatbot development means building a conversational assistant on a large language model, grounded in your own documents and systems instead of general internet knowledge. HK Softech builds chatbots for websites, support desks and internal teams, with source citations, human handoff and logging.',
+      sections: [
+        {
+          heading: 'Where custom chatbots fit',
+          items: [
+            'Website assistant that answers product, pricing-policy and onboarding questions',
+            'Support deflection: answers common tickets and hands the rest to an agent with context',
+            'Internal help desk for HR, IT and operations policies',
+            'Sales assistant that qualifies inbound visitors and books meetings',
+          ],
+        },
+        {
+          heading: 'Off-the-shelf or custom?',
+          body:
+            'If a help-desk tool you already pay for has a built-in AI assistant that reads your knowledge base, start there. A custom build makes sense when answers must combine several systems, follow strict rules, use your own branding and flows, or when you need full control of data and logs.',
+        },
+        {
+          heading: 'What makes answers trustworthy',
+          items: [
+            'Answers are generated from retrieved passages of your content, with links to the source',
+            'A confidence rule: if nothing relevant is found, the bot says so and offers a human',
+            'Topics it must never answer (legal, medical, pricing exceptions) are blocked by design',
+            'Every conversation is logged so you can review and improve weak answers',
+          ],
+        },
+        process,
+      ],
+      tools: ['OpenAI', 'Anthropic Claude', 'Vector databases', 'Intercom', 'Zendesk', 'Slack', 'Supabase'],
+      faq: [
+        {
+          q: 'Will the chatbot make things up?',
+          a: 'Language models can produce wrong answers, so we reduce the risk by design: answers come from retrieved passages of your content, the bot cites them, and it declines when nothing relevant is found. We also test it against a set of real questions before launch.',
+        },
+        {
+          q: 'Where can the chatbot run?',
+          a: 'On your website as a chat widget, inside Slack or Microsoft Teams, or inside a help desk such as Intercom or Zendesk through their APIs.',
+        },
+        {
+          q: 'How do we keep its knowledge up to date?',
+          a: 'The bot reads from your documents and systems, so updating the source updates the answers. We set up a scheduled or automatic re-index when content changes.',
+        },
+      ],
+    },
+    {
+      slug: 'rag-llm-integration',
+      name: 'RAG and LLM integration',
+      title: 'RAG Development & LLM Integration Services | HK Softech',
+      description:
+        'Retrieval-augmented generation (RAG) and LLM integration: connect GPT or Claude to your documents, database and product with evaluation and access control.',
+      h1: 'RAG development and LLM integration',
+      intro:
+        'Language models do not know your business. Retrieval-augmented generation (RAG) fixes that by finding the right passages in your own data and giving them to the model at the moment it answers. We build RAG systems and LLM features into products and internal tools.',
+      answer:
+        'RAG (retrieval-augmented generation) is a pattern where a system first searches your own content for relevant passages, then asks a language model to answer using only those passages. HK Softech designs the indexing, search, prompts, access control and evaluation, and integrates the result into your product or tools.',
+      sections: [
+        {
+          heading: 'What we integrate',
+          items: [
+            'Document search and Q&A over PDFs, wikis, tickets and contracts',
+            'LLM features inside your product: summaries, classification, extraction and drafting',
+            'Structured extraction from unstructured text into your database',
+            'Permission-aware retrieval, so users only get answers from content they may see',
+          ],
+        },
+        {
+          heading: 'The parts that decide quality',
+          items: [
+            'Chunking and metadata: how documents are split and labelled before indexing',
+            'Search: combining keyword and semantic (vector) search, then re-ranking results',
+            'Prompting: instructions that make the model stick to the retrieved sources',
+            'Evaluation: a test set of real questions with expected answers, re-run on every change',
+          ],
+        },
+        {
+          heading: 'RAG or fine-tuning?',
+          body:
+            'RAG is the usual first choice when the problem is knowledge: facts that change, private documents, or answers that need citations. Fine-tuning changes how a model behaves, such as format or tone, and is worth it only after a RAG and prompting approach has been measured.',
+        },
+        process,
+      ],
+      tools: ['OpenAI', 'Anthropic Claude', 'pgvector', 'Pinecone', 'LangChain', 'LlamaIndex', 'Supabase'],
+      faq: [
+        {
+          q: 'Do we need a vector database?',
+          a: 'Usually some form of vector search, but not necessarily a new product. PostgreSQL with the pgvector extension is often enough; dedicated vector databases make sense at larger scale or for specific features.',
+        },
+        {
+          q: 'Can RAG respect user permissions?',
+          a: 'Yes. Each indexed passage carries access labels from the source system, and the search only returns passages the current user is allowed to see.',
+        },
+        {
+          q: 'How do you measure whether it works?',
+          a: 'We build a test set of real questions with known good answers and score retrieval and answers against it. The same test runs whenever prompts, data or the model change.',
+        },
+      ],
+    },
+  ],
+  automation: [
+    {
+      slug: 'make',
+      name: 'Make.com automation',
+      title: 'Make.com Automation Agency | Make Scenario Experts | HK Softech',
+      description:
+        'Make.com automation services: we design, build and fix Make scenarios that connect your apps, with error handling, documentation and usage kept in check.',
+      h1: 'Make.com automation services',
+      intro:
+        'Make is a visual automation platform with a very large library of app connections. We design scenarios that are easy for your team to follow, handle errors properly and do not waste operations.',
+      answer:
+        'Make.com automation services cover designing, building and maintaining Make scenarios that move data and trigger actions across your apps. HK Softech builds scenarios with error handling, clear naming and documentation, and reviews usage so your plan is not consumed by inefficient steps.',
+      sections: [
+        {
+          heading: 'Typical Make projects',
+          items: [
+            'Lead capture: forms and ads into the CRM, enriched and routed to the right owner',
+            'Client onboarding: contracts, invoices, folders and welcome emails created automatically',
+            'Reporting: data pulled from several tools into Google Sheets or a dashboard on a schedule',
+            'E-commerce operations: orders, stock and fulfilment updates between store and back office',
+          ],
+        },
+        {
+          heading: 'Fixing existing scenarios',
+          body:
+            'Many teams already have Make scenarios that fail silently or use more operations than they should. We audit them, add error routes and alerts, remove wasted steps and document what each scenario does.',
+        },
+        {
+          heading: 'When Make is not the right tool',
+          body:
+            'If you need self-hosting, heavy custom code or very high volume, n8n or a small custom service can be the better fit. We will say so in discovery rather than force a tool.',
+        },
+        process,
+      ],
+      tools: ['Make', 'HubSpot', 'Google Workspace', 'Airtable', 'Slack', 'Shopify', 'OpenAI'],
+      faq: [
+        {
+          q: 'Should we use Make or n8n?',
+          a: 'Make suits teams that want a polished visual editor and a very large app library. n8n suits teams that want self-hosting, code steps and predictable cost at high volume. Our n8n vs Make guide compares them in detail.',
+        },
+        {
+          q: 'Can you work in our existing Make account?',
+          a: 'Yes. We work in your account so you own every scenario, and we document the changes we make.',
+        },
+        {
+          q: 'How do you keep Make usage under control?',
+          a: 'We filter early so scenarios stop when there is nothing to do, avoid unnecessary polling, and batch work where the apps allow it.',
+        },
+      ],
+    },
+    {
+      slug: 'crm-automation',
+      name: 'CRM and HubSpot automation',
+      title: 'CRM & HubSpot Automation Services | Clean Data, Less Admin',
+      description:
+        'CRM and HubSpot automation: lead routing, deal stages, data enrichment and clean-up, and handoffs between marketing, sales and success, built in your CRM.',
+      h1: 'CRM and HubSpot automation',
+      intro:
+        'A CRM is only as good as the data in it. We automate the admin that sales teams skip, keep records clean, and make handoffs between marketing, sales and customer success happen on time.',
+      answer:
+        'CRM automation uses workflows inside the CRM, and integrations around it, to create, update and route records without manual work. HK Softech automates HubSpot and other CRMs for lead routing, enrichment, deal-stage tasks, data hygiene and reporting.',
+      sections: [
+        {
+          heading: 'What we automate',
+          items: [
+            'Lead routing by territory, company size or product interest, with instant owner alerts',
+            'Enrichment of new contacts and companies from approved data sources',
+            'Deal-stage tasks, reminders and required fields so the pipeline stays accurate',
+            'Duplicate detection and merge rules, and standard formats for key fields',
+            'Handoff from closed-won to onboarding with the context the next team needs',
+          ],
+        },
+        {
+          heading: 'Native workflows first',
+          body:
+            'Where your CRM can do the job with its own workflows, we use them, because they are easier for your admins to maintain. We add n8n, Make or custom code only for steps the CRM cannot do on its own.',
+        },
+        process,
+      ],
+      tools: ['HubSpot', 'Salesforce', 'Pipedrive', 'n8n', 'Make', 'Clay', 'Slack'],
+      faq: [
+        {
+          q: 'Do you work with CRMs other than HubSpot?',
+          a: 'Yes. We work with HubSpot most often, and also with Salesforce, Pipedrive and other CRMs that have an API.',
+        },
+        {
+          q: 'Which HubSpot plan do we need?',
+          a: 'Workflow features depend on your HubSpot hub and tier. We check what your current plan includes during discovery and design around it before suggesting any upgrade.',
+        },
+        {
+          q: 'Can you clean up our existing CRM data?',
+          a: 'Yes. We audit duplicates, missing fields and inconsistent values, agree the rules with you, then clean the data and add automation so it stays clean.',
+        },
+      ],
+    },
+  ],
+  'software-development': [
+    {
+      slug: 'saas',
+      name: 'SaaS development',
+      title: 'SaaS Development Company | Build & Scale Your SaaS | HK Softech',
+      description:
+        'SaaS development from first version to scale: multi-tenant architecture, billing, authentication, admin tools and AI features, on a modern stack you own.',
+      h1: 'SaaS development services',
+      intro:
+        'A SaaS product needs more than features: accounts and teams, billing, permissions, onboarding, admin tools and monitoring. We build those foundations properly, so you can focus on what makes your product different.',
+      answer:
+        'SaaS development is designing and building software sold as a subscription service, including multi-tenant data, sign-up and billing, roles and permissions, and the infrastructure to run it. HK Softech builds SaaS products on a modern stack, adds AI features where they help, and hands over code you own.',
+      sections: [
+        {
+          heading: 'The SaaS foundations we build',
+          items: [
+            'Multi-tenant data model: each customer sees only their own data',
+            'Authentication, teams, roles and invitations',
+            'Subscription billing with plans, trials and usage limits through Stripe',
+            'Admin tools for your team: customer lookup, impersonation with audit logs, feature flags',
+            'Monitoring, error tracking and automated backups',
+          ],
+        },
+        {
+          heading: 'From MVP to scale',
+          body:
+            'If you are still validating the idea, start with our MVP service and a smaller scope. If you already have customers, we can take over an existing codebase, fix the weak points, and continue building with you.',
+        },
+        process,
+      ],
+      tools: ['React', 'Next.js', 'Node.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Stripe'],
+      faq: [
+        {
+          q: 'Do we own the code?',
+          a: 'Yes. Code, repositories, cloud accounts and domains are set up in your name from the start.',
+        },
+        {
+          q: 'Can you take over an existing SaaS codebase?',
+          a: 'Yes. We start with a short code and infrastructure review, report the risks we find, and agree priorities before we change anything.',
+        },
+        {
+          q: 'Which stack do you use?',
+          a: 'Usually TypeScript with React or Next.js on the front end, Node.js and PostgreSQL on the back end, and Stripe for billing. We choose based on your team and product, not habit.',
+        },
+      ],
+    },
+    {
+      slug: 'web-apps',
+      name: 'Web app development',
+      title: 'Custom Web Application Development Services | HK Softech',
+      description:
+        'Custom web application development: internal tools, customer portals and dashboards that replace spreadsheets and connect to the systems you already use.',
+      h1: 'Custom web application development',
+      intro:
+        'Many businesses run critical work on spreadsheets and email threads. We build web applications that give that work a proper home: internal tools, customer portals and dashboards connected to your existing systems.',
+      answer:
+        'Custom web application development is building browser-based software for a specific business need, such as an internal tool, a client portal or a reporting dashboard. HK Softech builds secure, maintainable web apps that connect to your existing data and tools.',
+      sections: [
+        {
+          heading: 'What we build',
+          items: [
+            'Internal tools that replace shared spreadsheets: approvals, scheduling, inventory, quoting',
+            'Customer and partner portals with secure logins and document sharing',
+            'Dashboards that combine data from your CRM, finance and operations tools',
+            'Booking, ordering and onboarding flows for your customers',
+          ],
+        },
+        {
+          heading: 'Build or buy?',
+          body:
+            'If an off-the-shelf product covers most of what you need, buying is usually cheaper. A custom app is worth it when your process is a competitive advantage, when several tools must work as one, or when per-seat licences cost more than building.',
+        },
+        process,
+      ],
+      tools: ['React', 'Next.js', 'Node.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Retool'],
+      faq: [
+        {
+          q: 'Can a web app work on mobile?',
+          a: 'Yes. We build responsive web apps that work on phones and tablets. A separate native app is only needed for features such as offline use or deep device access.',
+        },
+        {
+          q: 'Can it connect to our existing tools?',
+          a: 'Yes, through their APIs. Most modern CRMs, accounting and productivity tools offer one.',
+        },
+        {
+          q: 'Who hosts the application?',
+          a: 'It runs in a cloud account in your name. We set up hosting, backups and monitoring, and document how it all works.',
+        },
+      ],
+    },
+  ],
+  gtm: [
+    {
+      slug: 'gtm-engineering',
+      name: 'GTM engineering',
+      title: 'GTM Engineering Services | Data, Automation & AI for Sales',
+      description:
+        'GTM engineering services: we build the data, automation and AI workflows behind your go-to-market, from account lists and enrichment to signals and routing.',
+      h1: 'GTM engineering services',
+      intro:
+        'GTM engineering applies engineering to sales and marketing: data pipelines, enrichment, signals and automation that let a small team reach the right accounts at the right time. We build and run that system with you.',
+      answer:
+        'GTM engineering is the practice of building the technical systems behind go-to-market: account and contact data, enrichment, intent and timing signals, AI research and automated routing into the CRM and outreach tools. HK Softech designs these systems and hands them over documented.',
+      sections: [
+        {
+          heading: 'What a GTM engineering engagement delivers',
+          items: [
+            'An ideal customer profile turned into filters you can actually run',
+            'Account and contact lists built and enriched from several data sources',
+            'Signals such as hiring, funding or technology changes that mark good timing',
+            'AI research that writes a short, accurate brief on each account',
+            'Automatic routing of qualified accounts into the CRM and sequences',
+          ],
+        },
+        {
+          heading: 'How it differs from outbound lead generation',
+          body:
+            'Our outbound service runs campaigns for you. GTM engineering builds the machine behind any campaign, so your own team can run it. Many clients start with one and add the other.',
+        },
+        process,
+      ],
+      tools: ['Clay', 'Apollo', 'HubSpot', 'n8n', 'OpenAI', 'Smartlead', 'Google Sheets'],
+      faq: [
+        {
+          q: 'What is a GTM engineer?',
+          a: 'A GTM engineer builds the data and automation systems that sales and marketing teams use, combining skills from sales operations, data and software. Our article on GTM engineering explains the role in detail.',
+        },
+        {
+          q: 'Do we need Clay?',
+          a: 'Clay is a popular tool for enrichment and research workflows, but it is not required. We choose tools based on your data needs, volume and budget.',
+        },
+        {
+          q: 'Is the data compliant with privacy rules?',
+          a: 'We use reputable data providers, keep records of data sources, and set up opt-out handling. Rules differ by country, so we agree the target regions and approach with you first.',
+        },
+      ],
+    },
+    {
+      slug: 'revops',
+      name: 'RevOps consulting',
+      title: 'RevOps Consulting: Revenue Operations for B2B | HK Softech',
+      description:
+        'RevOps consulting for B2B teams: one funnel definition, clean CRM data, connected tools and reporting that shows where revenue is won and lost.',
+      h1: 'RevOps consulting',
+      intro:
+        'When marketing, sales and customer success each use their own definitions and tools, nobody trusts the numbers. Revenue operations (RevOps) aligns the process, data and systems so the whole team works from one version of the truth.',
+      answer:
+        'RevOps (revenue operations) consulting aligns the processes, data and tools of marketing, sales and customer success around one revenue funnel. HK Softech defines stages and handoffs, cleans and connects CRM data, automates the busywork and builds reporting leadership can trust.',
+      sections: [
+        {
+          heading: 'What we deliver',
+          items: [
+            'A shared funnel: lifecycle stages, definitions and entry and exit rules',
+            'CRM structure: properties, pipelines and required fields that match the process',
+            'Integrations between CRM, marketing, billing and support tools',
+            'Dashboards for pipeline, conversion by stage, sales cycle and source',
+            'A short operating manual so the system survives staff changes',
+          ],
+        },
+        {
+          heading: 'Signs you need RevOps',
+          items: [
+            'Marketing and sales report different lead numbers',
+            'Forecasts rely on spreadsheets outside the CRM',
+            'Leads wait hours or days for follow-up',
+            'Nobody can say which channel produces customers, not just leads',
+          ],
+        },
+        process,
+      ],
+      tools: ['HubSpot', 'Salesforce', 'Stripe', 'Looker Studio', 'n8n', 'Make', 'Google Sheets'],
+      faq: [
+        {
+          q: 'What is the difference between RevOps and sales ops?',
+          a: 'Sales ops supports the sales team. RevOps covers the whole revenue process across marketing, sales and customer success, so handoffs and reporting are consistent end to end.',
+        },
+        {
+          q: 'Do we need a full-time RevOps hire?',
+          a: 'Not always. Many growing companies start with an external project to set up the system, then hire once there is enough ongoing work.',
+        },
+        {
+          q: 'How long does a RevOps project take?',
+          a: 'It depends on the number of tools and the state of the data. After discovery you get a written scope with a timeline.',
+        },
+      ],
+    },
+  ],
+  'digital-marketing': [
+    {
+      slug: 'seo',
+      name: 'B2B and SaaS SEO',
+      title: 'B2B & SaaS SEO Agency | Technical SEO & Content | HK Softech',
+      description:
+        'B2B and SaaS SEO: technical fixes, keyword strategy built on buyer intent, service and comparison pages, and content measured by leads, not just traffic.',
+      h1: 'B2B and SaaS SEO services',
+      intro:
+        'B2B buyers search for solutions, comparisons and answers long before they talk to sales. We make sure your site is technically sound and has a strong page for each of those searches.',
+      answer:
+        'B2B and SaaS SEO is improving a business website so it ranks in search for the queries potential customers use, through technical fixes, pages matched to buyer intent and content that earns links and trust. HK Softech measures SEO by leads and pipeline, using Search Console and your CRM.',
+      sections: [
+        {
+          heading: 'What the work includes',
+          items: [
+            'Technical audit: crawling, indexing, site speed, structured data and internal links',
+            'Keyword research grouped by intent: problem, solution, comparison and brand',
+            'Service, use-case and comparison pages written for buyers, not just keywords',
+            'Articles that answer real questions from your sales calls and support tickets',
+            'Monthly reporting from Search Console, GA4 and your CRM',
+          ],
+        },
+        {
+          heading: 'What we will not do',
+          body:
+            'We do not buy links, publish near-duplicate pages for every keyword or city, or mass-produce thin AI articles. Google\'s spam policies target those tactics, and a penalty costs far more than it ever gains.',
+        },
+        process,
+      ],
+      tools: ['Google Search Console', 'Google Analytics 4', 'Ahrefs', 'Semrush', 'Screaming Frog', 'Schema.org'],
+      faq: [
+        {
+          q: 'How long does SEO take to work?',
+          a: 'Google says some changes show within hours and others take several months. Specific, lower-competition searches usually move first; broad terms take longer.',
+        },
+        {
+          q: 'Do you use AI to write content?',
+          a: 'We use AI tools to speed up research and drafting, but every page is planned, fact-checked and edited by a person, and based on real expertise. Google judges content by its helpfulness, not by how it was produced.',
+        },
+        {
+          q: 'Do you guarantee rankings?',
+          a: 'No. Nobody controls Google\'s rankings, and Google itself warns against agencies that guarantee them. We commit to the work, the reporting and transparent results.',
+        },
+      ],
+    },
+    {
+      slug: 'aeo',
+      name: 'AEO and AI search optimization',
+      title: 'AEO Services: Answer Engine & AI Search Optimization',
+      description:
+        'Answer engine optimization (AEO): structure your content so AI assistants and AI search features can find, understand and cite your business.',
+      h1: 'AEO and AI search optimization',
+      intro:
+        'Buyers increasingly ask AI assistants and AI search features instead of scrolling results. Answer engine optimization (AEO) makes your content easy for those systems to find, understand and quote.',
+      answer:
+        'AEO (answer engine optimization) is structuring and writing content so AI-powered search features and assistants can retrieve it and cite it in their answers. It builds on SEO: Google says its AI features rely on the same core systems, so crawlable, helpful and clearly structured pages come first.',
+      sections: [
+        {
+          heading: 'What we do',
+          items: [
+            'Make sure key pages can be crawled and indexed, including by the crawlers AI tools use',
+            'Lead each page with a direct, quotable answer to the question it targets',
+            'Add question-led headings and visible FAQs that match how people ask',
+            'Use structured data so your organization, services and articles are clearly described',
+            'Build consistent facts about your business across your site and trusted profiles',
+          ],
+        },
+        {
+          heading: 'How we measure it',
+          body:
+            'AI answers are harder to track than classic rankings. We combine Search Console data, referral traffic from AI tools in analytics, and regular manual checks of a fixed set of buyer questions across the main AI assistants.',
+        },
+        process,
+      ],
+      tools: ['Google Search Console', 'Google Analytics 4', 'Schema.org', 'Bing Webmaster Tools'],
+      faq: [
+        {
+          q: 'Is AEO different from SEO?',
+          a: 'It is an extension of SEO, not a replacement. The foundations are the same; AEO puts extra weight on direct answers, clear structure and consistent facts that AI systems can quote.',
+        },
+        {
+          q: 'Can you guarantee we appear in ChatGPT or Google AI answers?',
+          a: 'No. Nobody controls which sources AI systems cite. We improve the factors that make your content easier to retrieve and quote, and report what changes.',
+        },
+        {
+          q: 'Do we need special AI files on our site?',
+          a: 'Google says no special files or markup are needed for its AI features. The priority is good, crawlable content; proposed formats such as llms.txt are optional extras with no confirmed effect on Google.',
+        },
+      ],
+    },
+    {
+      slug: 'ppc',
+      name: 'Google Ads (PPC) management',
+      title: 'Google Ads Management for B2B | PPC Agency | HK Softech',
+      description:
+        'B2B Google Ads management: high-intent keywords, tight landing pages, offline conversion tracking from your CRM, and spend optimized for pipeline.',
+      h1: 'Google Ads management for B2B',
+      intro:
+        'Google Ads can bring in buyers who are searching right now, or burn budget on clicks that never become customers. We set campaigns up to buy the right searches and optimize on the outcomes that matter to you.',
+      answer:
+        'PPC (pay-per-click) management for B2B is planning, running and optimizing paid search campaigns, mainly on Google Ads, to win qualified leads. HK Softech focuses on high-intent keywords, dedicated landing pages and conversion tracking that feeds CRM outcomes back into bidding.',
+      sections: [
+        {
+          heading: 'How we run campaigns',
+          items: [
+            'Keyword selection around buying intent, with strict negative keyword lists',
+            'Dedicated landing pages for each campaign theme',
+            'Conversion tracking for forms and calls, plus offline conversions from the CRM',
+            'Bidding strategies chosen for your volume and conversion data',
+            'Weekly search-term reviews and monthly reporting on cost per qualified lead',
+          ],
+        },
+        {
+          heading: 'Is paid search right for you?',
+          body:
+            'It works best when people already search for what you sell and a customer is worth enough to cover the click costs. If search volume is low, we will tell you, and LinkedIn ads or outbound may be a better first channel.',
+        },
+        process,
+      ],
+      tools: ['Google Ads', 'Google Analytics 4', 'Google Tag Manager', 'HubSpot', 'Looker Studio'],
+      faq: [
+        {
+          q: 'How much should we spend on Google Ads?',
+          a: 'It depends on click costs in your market and how many leads you need. We estimate a test budget from keyword data during discovery, before any spend.',
+        },
+        {
+          q: 'Do you charge a percentage of ad spend?',
+          a: 'We quote management as a fixed monthly fee based on scope, so our fee does not rise just because spend does.',
+        },
+        {
+          q: 'Who owns the ad account?',
+          a: 'You do. Campaigns run in an account in your name with your billing, and we get access as managers.',
+        },
+      ],
+    },
+    {
+      slug: 'linkedin-ads',
+      name: 'LinkedIn ads',
+      title: 'LinkedIn Ads Agency for B2B Lead Generation | HK Softech',
+      description:
+        'LinkedIn ads for B2B: precise targeting by role, company and industry, offers that earn the click, lead-gen forms synced to your CRM, measured by pipeline.',
+      h1: 'LinkedIn ads for B2B',
+      intro:
+        'LinkedIn lets you target by job title, seniority, company size and industry, which no other ad platform matches for B2B. It is also expensive per click, so offers, creative and follow-up must be planned carefully.',
+      answer:
+        'LinkedIn ads management is planning and running paid campaigns on LinkedIn to reach specific business audiences. HK Softech builds targeting from your ideal customer profile, creates offers and creative, syncs lead-gen forms to your CRM and reports on meetings and pipeline.',
+      sections: [
+        {
+          heading: 'What we set up',
+          items: [
+            'Audiences by role, seniority, company size and industry, or uploaded account lists',
+            'Offers matched to buying stage: guides, assessments, webinars or direct demos',
+            'Ad creative and copy tested in small, clear variations',
+            'Lead-gen forms synced to the CRM with instant follow-up',
+            'Retargeting of website visitors and video viewers',
+          ],
+        },
+        {
+          heading: 'LinkedIn ads plus outbound',
+          body:
+            'Running ads to the same account list your sales team is contacting helps buyers recognise your name before a call. We coordinate both so they support each other.',
+        },
+        process,
+      ],
+      tools: ['LinkedIn Campaign Manager', 'HubSpot', 'Google Analytics 4', 'Canva', 'Figma'],
+      faq: [
+        {
+          q: 'Is LinkedIn advertising worth the cost?',
+          a: 'It can be when a customer is worth a lot and your buyers are easy to define by role and company. For low-value products the click costs are usually too high.',
+        },
+        {
+          q: 'Can you target a list of specific companies?',
+          a: 'Yes. LinkedIn supports matched audiences from an uploaded list of companies or contacts, subject to minimum audience sizes.',
+        },
+        {
+          q: 'Do lead-gen forms work better than landing pages?',
+          a: 'Lead-gen forms often convert more because they are pre-filled, but leads can be less qualified. We test both and judge them by meetings and pipeline, not form fills.',
+        },
+      ],
+    },
+  ],
+};

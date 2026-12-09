@@ -1,5 +1,6 @@
 ---
 import { hubs } from '../data/services';
+import { industries } from '../data/industries';
 import { SITE } from '../data/site';
 import Logo from './Logo.astro';
 const year = new Date().getFullYear();
@@ -19,12 +20,15 @@ const year = new Date().getFullYear();
       <h2 class="footer-h">Company</h2>
       <ul>
         <li><a href="/about/">About</a></li>
+        <li><a href="/industries/">Industries</a></li>
         <li><a href="/blog/">Insights</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
     </div>
     <div>
-      <h2 class="footer-h">Contact</h2>
+      <h2 class="footer-h">Industries</h2>
+      <ul>{industries.map((i) => <li><a href={`/industries/${i.slug}/`}>{i.name}</a></li>)}</ul>
+      <h2 class="footer-h" style="margin-top:28px">Contact</h2>
       <ul><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li></ul>
     </div>
   </div>

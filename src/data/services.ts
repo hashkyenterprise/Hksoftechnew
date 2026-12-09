@@ -21,16 +21,8 @@ export type Page = {
 
 export type Hub = Page & { subs: Page[]; plannedSubs?: string[]; blurb: string };
 
-const process: Section = {
-  heading: 'How an engagement works',
-  items: [
-    'Discovery call (30 minutes): we learn the goal, the tools you already use and where time or revenue is being lost.',
-    'Written scope: what we will build, what it connects to, how we will know it works, and a fixed quote or a time-and-materials estimate.',
-    'Build in short cycles: you see working progress every week, not a big reveal at the end.',
-    'Test the critical paths with real data, then launch.',
-    'Handover: documentation, a walkthrough recording and the option of ongoing support.',
-  ],
-};
+import { process } from './shared';
+import { extraSubs } from './subs-extra';
 
 export const hubs: Hub[] = [
   {
@@ -440,5 +432,10 @@ export const hubs: Hub[] = [
     plannedSubs: ['SEO for SaaS', 'PPC management', 'LinkedIn ads'],
   },
 ];
+
+for (const h of hubs) {
+  h.subs.push(...(extraSubs[h.slug] ?? []));
+  h.plannedSubs = [];
+}
 
 export const findHub = (slug: string) => hubs.find((h) => h.slug === slug);

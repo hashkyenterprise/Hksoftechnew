@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CTA from '../../components/CTA.astro';
+import { industries } from '../../data/industries';
+import { breadcrumbSchema } from '../../data/schema';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Industries', href: '/industries/' }];
+---
+<Base
+  title="Industries We Serve: SaaS, E-commerce, Agencies | HK Softech"
+  description="How HK Softech applies AI, automation, software and growth systems to SaaS companies, professional services firms, e-commerce brands and agencies."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <section class="page-hero dark">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>Industries we serve</h1>
+      <p class="lede">The same building blocks solve different problems in different businesses. Here is how they apply to yours.</p>
+    </div>
+  </section>
+  <div class="wrap content" style="padding-top:56px">
+    <div class="cards">
+      {industries.map((i) => (
+        <a class="card" href={`/industries/${i.slug}/`}>
+          <h2 class="h3">{i.name}</h2>
+          <p>{i.blurb}</p>
+          <span class="more">Explore</span>
+        </a>
+      ))}
+    </div>
+  </div>
+  <CTA />
+</Base>
