@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import FAQ from './FAQ.astro';
+import CTA from './CTA.astro';
+import type { Page } from '../data/services';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../data/schema';
+
+interface Props {
+  page: Page;
+  crumbs: { name: string; href: string }[];
+  children?: { name: string; href: string; text: string }[];
+  planned?: string[];
+  related?: { title: string; href: string }[];
+}
+const { page, crumbs, children = [], planned = [], related = [] } = Astro.props;
+const path = crumbs[crumbs.length - 1].href;
+---
+<Base
+  title={page.title}
+  description={page.description}
+  schema={[serviceSchema(page.h1, page.description, path), breadcrumbSchema(crumbs), faqSchema(page.faq)]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>{page.h1}</h1>
+      <p class="lede">{page.intro}</p>
+      <div class="hero-actions">
+        <a class="btn" href="/contact/">Book a 30-minute call</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap content">
+    <section class="answer" aria-label="Summary">
+      <p>{page.answer}</p>
+    </section>
+
+    {children.length > 0 && (
+      <section>
+        <h2>Services in this area</h2>
+        <div class="cards">
+          {children.map((c) => (
+            <a class="card" href={c.href}>
+              <h3>{c.name}</h3>
+              <p>{c.text}</p>
+              <span class="more">Learn more</span>
+            </a>
+          ))}
+        </div>
+        {planned.length > 0 && (
+          <p class="muted small">Also available on request: {planned.join(', ')}.</p>
+        )}
+      </section>
+    )}
+
+    {page.sections.map((s) => (
+      <section>
+        <h2>{s.heading}</h2>
+        {s.body && <p>{s.body}</p>}
+        {s.items && (
+          <ul class="checks">{s.items.map((i) => <li>{i}</li>)}</ul>
+        )}
+      </section>
+    ))}
+
+    {page.tools && (
+      <section>
+        <h2>Tools we work with</h2>
+        <ul class="tags">{page.tools.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    )}
+
+    {related.length > 0 && (
+      <section>
+        <h2>Related reading</h2>
+        <ul class="links">{related.map((r) => <li><a href={r.href}>{r.title}</a></li>)}</ul>
+      </section>
+    )}
+
+    <FAQ items={page.faq} />
+  </div>
+  <CTA />
+</Base>

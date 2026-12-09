@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import FAQ from '../../components/FAQ.astro';
+import CTA from '../../components/CTA.astro';
+import { getCollection, render } from 'astro:content';
+import { hubs } from '../../data/services';
+import { SITE } from '../../data/site';
+import { breadcrumbSchema, faqSchema } from '../../data/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const hub = hubs.find((h) => h.slug === post.data.service);
+const path = `/blog/${post.id}/`;
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Insights', href: '/blog/' }, { name: post.data.title, href: path }];
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.published.toISOString(),
+  dateModified: (post.data.updated ?? post.data.published).toISOString(),
+  mainEntityOfPage: new URL(path, SITE.url).href,
+  author: { '@id': `${SITE.url}/#organization` },
+  publisher: { '@id': `${SITE.url}/#organization` },
+};
+const schema = [article, breadcrumbSchema(crumbs), ...(post.data.faq ? [faqSchema(post.data.faq)] : [])];
+---
+<Base title={`${post.data.title} | HK Softech`} description={post.data.description} schema={schema} ogType="article">
+  <article>
+    <header class="page-hero">
+      <div class="wrap narrow">
+        <Breadcrumbs items={crumbs} />
+        <h1>{post.data.title}</h1>
+        <p class="muted small">By the HK Softech team · <time datetime={post.data.published.toISOString()}>{fmt(post.data.published)}</time>
+          {post.data.updated && <> · Updated <time datetime={post.data.updated.toISOString()}>{fmt(post.data.updated)}</time></>}
+        </p>
+      </div>
+    </header>
+    <div class="wrap narrow prose">
+      <Content />
+      {post.data.faq && <FAQ items={post.data.faq} />}
+      {hub && (
+        <aside class="related-service">
+          <p>Need help with this? See our <a href={`/services/${hub.slug}/`}>{hub.name.toLowerCase()}</a>.</p>
+        </aside>
+      )}
+    </div>
+  </article>
+  <CTA />
+</Base>

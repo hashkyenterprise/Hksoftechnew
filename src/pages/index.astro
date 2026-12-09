@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import FAQ from '../components/FAQ.astro';
+import { hubs } from '../data/services';
+import { faqSchema } from '../data/schema';
+import { SITE } from '../data/site';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.published - +a.data.published).slice(0, 3);
+const faq = [
+  {
+    q: 'What does HK Softech do?',
+    a: 'HK Softech is an AI-native engineering studio. We build AI agents and automations, custom software such as MVPs and SaaS products, and the go-to-market and marketing systems that bring in customers.',
+  },
+  {
+    q: 'Why use one partner for AI, software and growth?',
+    a: 'The same data and tools run through all three. When one team builds the product, the automations and the sales system, there are fewer handoffs and nothing gets lost between vendors.',
+  },
+  {
+    q: 'Can you work with the tools we already use?',
+    a: 'Yes. We start from your current stack, such as HubSpot, Google Workspace, Slack or your database, and connect to it rather than replacing it.',
+  },
+  {
+    q: 'How do we get started?',
+    a: 'Book a 30-minute call. We discuss the goal, then send a written scope with what we will build, how we will measure it and what it costs.',
+  },
+];
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  publisher: { '@id': `${SITE.url}/#organization` },
+};
+---
+<Base
+  title="HK Softech: AI Agents, Automation, Software & GTM Agency"
+  description="HK Softech is an AI-native engineering studio. We build AI agents, workflow automations, MVPs and SaaS products, and the GTM systems that grow them."
+  schema={[website, faqSchema(faq)]}
+>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">The AI-native engineering studio</p>
+      <h1>AI, software and growth systems, <span>built as one.</span></h1>
+      <p class="lede">We build AI agents, workflow automations and custom software, then the go-to-market engine that brings in customers. One team, one connected system, no black boxes.</p>
+      <div class="hero-actions">
+        <a class="btn" href="/contact/">Book a 30-minute call</a>
+        <a class="btn btn-ghost" href="/services/">Explore services</a>
+      </div>
+      <ul class="stack" aria-label="Tools we build with">
+        <li>OpenAI</li><li>Claude</li><li>n8n</li><li>Make</li><li>HubSpot</li><li>React</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wrap content">
+    <section>
+      <p class="kicker">What we do</p>
+      <h2>Five practices, one system</h2>
+      <div class="cards">
+        {hubs.map((h) => (
+          <a class="card" href={`/services/${h.slug}/`}>
+            <h3>{h.name}</h3>
+            <p>{h.intro}</p>
+            <span class="more">Explore {h.name.toLowerCase()}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <p class="kicker">How we work</p>
+      <h2>A clear path from problem to something that works</h2>
+      <ol class="steps">
+        <li><h3>Find the leverage</h3><p>We map where time or revenue is lost and pick the change that matters most, including when AI is not the answer.</p></li>
+        <li><h3>Build, show, refine</h3><p>You see working progress every week. AI speeds up the build; experienced engineers make the decisions.</p></li>
+        <li><h3>Launch and hand over</h3><p>We test the critical paths, document everything and hand over code and workflows you own.</p></li>
+      </ol>
+    </section>
+
+    {posts.length > 0 && (
+      <section>
+        <p class="kicker">Insights</p>
+        <h2>Practical guides</h2>
+        <div class="cards">
+          {posts.map((p) => (
+            <a class="card" href={`/blog/${p.id}/`}>
+              <h3>{p.data.title}</h3>
+              <p>{p.data.description}</p>
+              <span class="more">Read the guide</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <FAQ items={faq} />
+  </div>
+  <CTA heading="Have a bold idea? Let's build it." />
+</Base>

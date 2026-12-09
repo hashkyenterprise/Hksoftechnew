@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CTA from '../../components/CTA.astro';
+import { hubs } from '../../data/services';
+import { breadcrumbSchema } from '../../data/schema';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/services/' }];
+---
+<Base
+  title="Services: AI, Automation, Software, GTM & Marketing | HK Softech"
+  description="HK Softech services: AI development, AI automation, custom software, go-to-market and B2B digital marketing, built as one connected system."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>Services</h1>
+      <p class="lede">Five practices that work together: build the product, automate the operations, and grow the pipeline.</p>
+    </div>
+  </section>
+  <div class="wrap content">
+    <div class="cards">
+      {hubs.map((h) => (
+        <a class="card" href={`/services/${h.slug}/`}>
+          <h2 class="h3">{h.name}</h2>
+          <p>{h.intro}</p>
+          <span class="more">Explore {h.name.toLowerCase()}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+  <CTA />
+</Base>

@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTA from '../components/CTA.astro';
+import { breadcrumbSchema } from '../data/schema';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }];
+// TODO(Hasan): add founder bio, photo, LinkedIn, location and any partner
+// certifications. Only real, verifiable details.
+---
+<Base
+  title="About HK Softech: AI-Native Engineering Studio"
+  description="HK Softech is an AI-native engineering studio founded by Hasan. We combine AI engineering, software development and go-to-market systems."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>About HK Softech</h1>
+      <p class="lede">An AI-native engineering studio, founded by Hasan, for businesses that want working systems rather than slide decks.</p>
+    </div>
+  </section>
+  <div class="wrap content">
+    <section>
+      <h2>What we believe</h2>
+      <ul class="checks">
+        <li>Start from the business problem, not the technology.</li>
+        <li>Show working progress early and often.</li>
+        <li>Use AI where it earns its place, and say so when it does not.</li>
+        <li>Everything we build is documented and owned by the client.</li>
+        <li>No invented numbers: we report what we measured.</li>
+      </ul>
+    </section>
+    <section>
+      <h2>Small team, connected skills</h2>
+      <p>Most companies hire one vendor for the product, another for automation and a third for marketing, and lose time in the handoffs. We cover AI engineering, software, automation and go-to-market in one team, so the systems are designed to work together from the start.</p>
+    </section>
+  </div>
+  <CTA />
+</Base>

@@ -1,0 +1,19 @@
+---
+import ServicePage from '../../../components/ServicePage.astro';
+import { hubs, type Hub } from '../../../data/services';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return hubs.map((hub) => ({ params: { hub: hub.slug }, props: { hub } }));
+}
+const { hub } = Astro.props as { hub: Hub };
+const posts = (await getCollection('blog')).filter((p) => p.data.service === hub.slug);
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' },
+  { name: hub.name, href: `/services/${hub.slug}/` },
+];
+const children = hub.subs.map((s) => ({ name: s.name, href: `/services/${hub.slug}/${s.slug}/`, text: s.intro }));
+const related = posts.map((p) => ({ title: p.data.title, href: `/blog/${p.id}/` }));
+---
+<ServicePage page={hub} crumbs={crumbs} children={children} planned={hub.plannedSubs} related={related} />

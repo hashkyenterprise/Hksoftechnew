@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CTA from '../../components/CTA.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbSchema } from '../../data/schema';
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.published - +a.data.published);
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Insights', href: '/blog/' }];
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+---
+<Base
+  title="Insights: AI, Automation & GTM Guides | HK Softech"
+  description="Practical guides on AI agents, workflow automation, software and go-to-market from the HK Softech team."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>Insights</h1>
+      <p class="lede">Practical guides for founders and operators on AI, automation, software and growth.</p>
+    </div>
+  </section>
+  <div class="wrap content">
+    <div class="cards">
+      {posts.map((p) => (
+        <a class="card" href={`/blog/${p.id}/`}>
+          <p class="muted small"><time datetime={p.data.published.toISOString()}>{fmt(p.data.published)}</time></p>
+          <h2 class="h3">{p.data.title}</h2>
+          <p>{p.data.description}</p>
+          <span class="more">Read the guide</span>
+        </a>
+      ))}
+    </div>
+  </div>
+  <CTA />
+</Base>
