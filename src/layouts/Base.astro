@@ -9,8 +9,9 @@ interface Props {
   description: string;
   schema?: Record<string, unknown>[];
   ogType?: string;
+  noCanonical?: boolean;
 }
-const { title, description, schema = [], ogType = 'website' } = Astro.props;
+const { title, description, schema = [], ogType = 'website', noCanonical = false } = Astro.props;
 const p = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
 const canonical = new URL(p, SITE.url).href;
 const org = {
@@ -31,13 +32,13 @@ const graph = [org, ...schema];
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {!noCanonical && <link rel="canonical" href={canonical} />}
     {!SITE.isProduction && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
-    <meta property="og:url" content={canonical} />
+    {!noCanonical && <meta property="og:url" content={canonical} />}
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
