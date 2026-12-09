@@ -25,11 +25,16 @@ jobs:
         env:
           SITE_STAGE: ${{ vars.SITE_STAGE }}
       - name: Push build to deploy branch
+        # Adds a new commit on top of the existing deploy branch (never force-push:
+        # Hostinger pulls this branch and needs a fast-forward history).
         run: |
-          cd dist
-          git init -q -b deploy
+          git clone --depth 1 --branch deploy "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" out
+          find out -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a dist/. out/
+          cd out
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git add -A
+          git diff --cached --quiet && echo "No changes" && exit 0
           git commit -q -m "Build ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" deploy
+          git push origin deploy
