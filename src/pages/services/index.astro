@@ -11,7 +11,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/service
   description="HK Softech services: AI development, AI automation, custom software, go-to-market and B2B digital marketing, built as one connected system."
   schema={[breadcrumbSchema(crumbs)]}
 >
-  <section class="page-hero">
+  <section class="page-hero dark">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
       <h1>Services</h1>
@@ -24,7 +24,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Services', href: '/service
         <a class="card" href={`/services/${h.slug}/`}>
           <h2 class="h3">{h.name}</h2>
           <p>{h.intro}</p>
-          <span class="more">Explore {h.name.toLowerCase()}</span>
+          <span class="more">Explore</span>
         </a>
       ))}
     </div>

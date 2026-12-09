@@ -1,22 +1,56 @@
 ---
 import { hubs } from '../data/services';
+import Icon from './Icon.astro';
 const path = Astro.url.pathname;
+const blurb: Record<string, string> = {
+  'ai-development': 'Agents, chatbots and LLM apps',
+  automation: 'n8n, Make and workflow automation',
+  'software-development': 'MVPs, SaaS and web apps',
+  gtm: 'Outbound, GTM engineering, RevOps',
+  'digital-marketing': 'SEO, AEO, PPC and LinkedIn',
+};
 ---
 <header class="site-header">
   <div class="wrap nav">
-    <a href="/" class="logo" aria-label="HK Softech home">HK<span>Softech</span></a>
-    <details class="menu">
-      <summary aria-label="Open menu">Menu</summary>
-      <nav aria-label="Main">
-        <ul>
-          {hubs.map((h) => (
-            <li><a href={`/services/${h.slug}/`} aria-current={path.startsWith(`/services/${h.slug}/`) ? 'page' : undefined}>{h.name}</a></li>
-          ))}
-          <li><a href="/blog/" aria-current={path.startsWith('/blog') ? 'page' : undefined}>Insights</a></li>
-          <li><a href="/about/" aria-current={path === '/about/' ? 'page' : undefined}>About</a></li>
-          <li><a href="/contact/" class="btn btn-sm">Book a call</a></li>
+    <a href="/" class="logo" aria-label="HK Softech home"><span class="logo-mark">HK</span><span class="logo-word">Softech</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+      <nav aria-label="Main" id="main-nav" class="main-nav">
+        <ul class="nav-list">
+          <li class="has-mega">
+            <details class="mega">
+              <summary class:list={[{ active: path.startsWith('/services') }]}>Services</summary>
+              <div class="mega-panel">
+                <ul>
+                  {hubs.map((h) => (
+                    <li>
+                      <a href={`/services/${h.slug}/`} class="mega-link">
+                        <span class="mega-icon"><Icon name={h.slug} size={20} /></span>
+                        <span><strong>{h.name}</strong><small>{blurb[h.slug]}</small></span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+                <a class="mega-all" href="/services/">All services →</a>
+              </div>
+            </details>
+          </li>
+          <li><a href="/blog/" class:list={[{ active: path.startsWith('/blog') }]}>Insights</a></li>
+          <li><a href="/about/" class:list={[{ active: path === '/about/' }]}>About</a></li>
+          <li class="nav-cta"><a href="/contact/" class="btn btn-sm">Book a call</a></li>
         </ul>
       </nav>
-    </details>
   </div>
 </header>
+<script is:inline>
+  (() => {
+    const b = document.querySelector('.menu-toggle');
+    const n = document.getElementById('main-nav');
+    b.addEventListener('click', () => {
+      const open = n.classList.toggle('open');
+      b.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      document.querySelectorAll('details.mega[open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); });
+    });
+  })();
+</script>

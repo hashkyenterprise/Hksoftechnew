@@ -21,7 +21,7 @@ const path = crumbs[crumbs.length - 1].href;
   description={page.description}
   schema={[serviceSchema(page.h1, page.description, path), breadcrumbSchema(crumbs), faqSchema(page.faq)]}
 >
-  <section class="page-hero">
+  <section class="page-hero dark">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
       <h1>{page.h1}</h1>
@@ -32,7 +32,8 @@ const path = crumbs[crumbs.length - 1].href;
     </div>
   </section>
 
-  <div class="wrap content">
+  <div class="wrap content two-col">
+   <div class="main-col">
     <section class="answer" aria-label="Summary">
       <p>{page.answer}</p>
     </section>
@@ -80,6 +81,20 @@ const path = crumbs[crumbs.length - 1].href;
     )}
 
     <FAQ items={page.faq} />
+   </div>
+   <aside class="side-col">
+    <div class="side-card">
+      <h2 class="h4">Talk to an engineer</h2>
+      <p>Get a straight answer on scope, approach and cost in a 30-minute call.</p>
+      <a class="btn btn-block" href="/contact/">Book a call</a>
+    </div>
+    {children.length > 0 && (
+      <div class="side-card">
+        <h2 class="h4">In this section</h2>
+        <ul class="side-links">{children.map((c) => <li><a href={c.href}>{c.name}</a></li>)}</ul>
+      </div>
+    )}
+   </aside>
   </div>
   <CTA />
 </Base>

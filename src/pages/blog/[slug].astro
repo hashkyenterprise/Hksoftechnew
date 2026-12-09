@@ -33,7 +33,7 @@ const schema = [article, breadcrumbSchema(crumbs), ...(post.data.faq ? [faqSchem
 ---
 <Base title={`${post.data.title} | HK Softech`} description={post.data.description} schema={schema} ogType="article">
   <article>
-    <header class="page-hero">
+    <header class="page-hero dark">
       <div class="wrap narrow">
         <Breadcrumbs items={crumbs} />
         <h1>{post.data.title}</h1>

@@ -5,10 +5,10 @@ const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <div>
-      <a href="/" class="logo">HK<span>Softech</span></a>
-      <p class="muted">{SITE.tagline}.</p>
-      <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+    <div class="footer-brand">
+      <a href="/" class="logo"><span class="logo-mark">HK</span><span class="logo-word">Softech</span></a>
+      <p>{SITE.tagline}.</p>
+      <a class="btn btn-light btn-sm" href="/contact/">Book a 30-minute call</a>
     </div>
     <div>
       <h2 class="footer-h">Services</h2>
@@ -22,6 +22,10 @@ const year = new Date().getFullYear();
         <li><a href="/contact/">Contact</a></li>
       </ul>
     </div>
+    <div>
+      <h2 class="footer-h">Contact</h2>
+      <ul><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li></ul>
+    </div>
   </div>
-  <div class="wrap legal muted">© {year} {SITE.name}</div>
+  <div class="wrap legal">© {year} {SITE.name}. All rights reserved.</div>
 </footer>

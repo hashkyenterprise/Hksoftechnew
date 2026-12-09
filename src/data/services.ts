@@ -19,7 +19,7 @@ export type Page = {
   faq: FAQ[];
 };
 
-export type Hub = Page & { subs: Page[]; plannedSubs?: string[] };
+export type Hub = Page & { subs: Page[]; plannedSubs?: string[]; blurb: string };
 
 const process: Section = {
   heading: 'How an engagement works',
@@ -35,6 +35,7 @@ const process: Section = {
 export const hubs: Hub[] = [
   {
     slug: 'ai-development',
+    blurb: 'AI agents, chatbots and LLM features built on your data and tools.',
     name: 'AI services',
     title: 'AI Development Services: Agents, Chatbots & LLM Apps | HK Softech',
     description:
@@ -132,6 +133,7 @@ export const hubs: Hub[] = [
   },
   {
     slug: 'automation',
+    blurb: 'n8n and Make workflows that remove repetitive work across your tools.',
     name: 'Automation',
     title: 'AI Automation Agency: n8n, Make & Workflow Automation | HK Softech',
     description:
@@ -220,6 +222,7 @@ export const hubs: Hub[] = [
   },
   {
     slug: 'software-development',
+    blurb: 'MVPs, SaaS products and web apps on a modern stack you own.',
     name: 'Software development',
     title: 'Custom Software Development Company: MVPs & SaaS | HK Softech',
     description:
@@ -308,6 +311,7 @@ export const hubs: Hub[] = [
   },
   {
     slug: 'gtm',
+    blurb: 'Target lists, AI research and outbound that fills your pipeline.',
     name: 'GTM services',
     title: 'Go-to-Market Agency for B2B: Outbound, GTM Engineering | HK Softech',
     description:
@@ -393,6 +397,7 @@ export const hubs: Hub[] = [
   },
   {
     slug: 'digital-marketing',
+    blurb: 'SEO, AEO, Google Ads and LinkedIn, measured by pipeline.',
     name: 'Digital marketing',
     title: 'B2B Digital Marketing Agency: SEO, PPC & LinkedIn | HK Softech',
     description:

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import FAQ from '../components/FAQ.astro';
+import Icon from '../components/Icon.astro';
 import { hubs } from '../data/services';
 import { faqSchema } from '../data/schema';
 import { SITE } from '../data/site';
@@ -40,62 +41,104 @@ const website = {
   schema={[website, faqSchema(faq)]}
 >
   <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">The AI-native engineering studio</p>
-      <h1>AI, software and growth systems, <span>built as one.</span></h1>
-      <p class="lede">We build AI agents, workflow automations and custom software, then the go-to-market engine that brings in customers. One team, one connected system, no black boxes.</p>
-      <div class="hero-actions">
-        <a class="btn" href="/contact/">Book a 30-minute call</a>
-        <a class="btn btn-ghost" href="/services/">Explore services</a>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>The AI-native engineering studio</p>
+        <h1>AI, software and growth systems, <span class="grad">built as one.</span></h1>
+        <p class="lede">We build AI agents, workflow automations and custom software, then the go-to-market engine that brings in customers. One team, one connected system, no black boxes.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/contact/">Book a 30-minute call</a>
+          <a class="btn btn-ghost" href="/services/">Explore services</a>
+        </div>
       </div>
+      <div class="hero-panel" aria-hidden="true">
+        <div class="panel-row"><span class="pill">Build</span><span>Product, AI agents, LLM apps</span></div>
+        <div class="panel-line"></div>
+        <div class="panel-row"><span class="pill">Automate</span><span>Workflows across your tools</span></div>
+        <div class="panel-line"></div>
+        <div class="panel-row"><span class="pill">Grow</span><span>GTM, outbound and marketing</span></div>
+      </div>
+    </div>
+    <div class="wrap">
       <ul class="stack" aria-label="Tools we build with">
-        <li>OpenAI</li><li>Claude</li><li>n8n</li><li>Make</li><li>HubSpot</li><li>React</li>
+        <li class="stack-label">Built with</li><li>OpenAI</li><li>Claude</li><li>n8n</li><li>Make</li><li>HubSpot</li><li>React</li><li>Astro</li>
       </ul>
     </div>
   </section>
 
-  <div class="wrap content">
-    <section>
-      <p class="kicker">What we do</p>
-      <h2>Five practices, one system</h2>
-      <div class="cards">
-        {hubs.map((h) => (
-          <a class="card" href={`/services/${h.slug}/`}>
-            <h3>{h.name}</h3>
-            <p>{h.intro}</p>
-            <span class="more">Explore {h.name.toLowerCase()}</span>
-          </a>
-        ))}
+  <div class="content">
+    <section class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">What we do</p>
+          <h2>Five practices, one connected system</h2>
+          <p class="section-lede">Most companies hire separate vendors for the product, the automations and the marketing, and lose time between them. We design all three to work together.</p>
+        </div>
+        <div class="cards cards-5">
+          {hubs.map((h) => (
+            <a class="card" href={`/services/${h.slug}/`}>
+              <span class="card-icon"><Icon name={h.slug} /></span>
+              <h3>{h.name}</h3>
+              <p>{h.blurb}</p>
+              <span class="more">Explore</span>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
 
-    <section>
-      <p class="kicker">How we work</p>
-      <h2>A clear path from problem to something that works</h2>
-      <ol class="steps">
-        <li><h3>Find the leverage</h3><p>We map where time or revenue is lost and pick the change that matters most, including when AI is not the answer.</p></li>
-        <li><h3>Build, show, refine</h3><p>You see working progress every week. AI speeds up the build; experienced engineers make the decisions.</p></li>
-        <li><h3>Launch and hand over</h3><p>We test the critical paths, document everything and hand over code and workflows you own.</p></li>
-      </ol>
+    <section class="band band-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">How we work</p>
+          <h2>A clear path from problem to something that works</h2>
+        </div>
+        <ol class="steps">
+          <li><h3>Find the leverage</h3><p>We map where time or revenue is lost and pick the change that matters most, including when AI is not the answer.</p></li>
+          <li><h3>Build, show, refine</h3><p>You see working progress every week. AI speeds up the build; experienced engineers make the decisions.</p></li>
+          <li><h3>Launch and hand over</h3><p>We test the critical paths, document everything and hand over code and workflows you own.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Our standards</p>
+          <h2>What you can hold us to</h2>
+        </div>
+        <div class="principles">
+          <div><span class="card-icon"><Icon name="shield" /></span><h3>You own everything</h3><p>Code, workflows and accounts live in your name from day one.</p></div>
+          <div><span class="card-icon"><Icon name="doc" /></span><h3>Documented handover</h3><p>Every system ships with written documentation and a walkthrough recording.</p></div>
+          <div><span class="card-icon"><Icon name="chart" /></span><h3>Measured, not promised</h3><p>We agree on how success is measured before we build, and report what we measured.</p></div>
+          <div><span class="card-icon"><Icon name="users" /></span><h3>Humans in the loop</h3><p>AI never contacts your customers or moves money without an approval step you control.</p></div>
+        </div>
+      </div>
     </section>
 
     {posts.length > 0 && (
-      <section>
-        <p class="kicker">Insights</p>
-        <h2>Practical guides</h2>
-        <div class="cards">
-          {posts.map((p) => (
-            <a class="card" href={`/blog/${p.id}/`}>
-              <h3>{p.data.title}</h3>
-              <p>{p.data.description}</p>
-              <span class="more">Read the guide</span>
-            </a>
-          ))}
+      <section class="band band-alt">
+        <div class="wrap">
+          <div class="section-head row">
+            <div><p class="kicker">Insights</p><h2>Practical guides</h2></div>
+            <a class="link-arrow" href="/blog/">All insights →</a>
+          </div>
+          <div class="cards">
+            {posts.map((p) => (
+              <a class="card" href={`/blog/${p.id}/`}>
+                <h3>{p.data.title}</h3>
+                <p>{p.data.description}</p>
+                <span class="more">Read the guide</span>
+              </a>
+            ))}
+          </div>
         </div>
       </section>
     )}
 
+    <div class="wrap narrow-faq">
     <FAQ items={faq} />
+    </div>
   </div>
   <CTA heading="Have a bold idea? Let's build it." />
 </Base>
