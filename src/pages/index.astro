@@ -1,4 +1,6 @@
 ---
+import { work } from '../data/work';
+const featured = ['behavioral-health-observation-platform', 'career-development-platform', 'field-service-management-saas'].map((s) => work.find((w) => w.slug === s)!);
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
 import FAQ from '../components/FAQ.astro';
@@ -102,6 +104,25 @@ const website = {
 
     <section class="band">
       <div class="wrap">
+        <div class="section-head row">
+          <div><p class="kicker">Selected work</p><h2>Platforms and products we have built</h2></div>
+          <a class="link-arrow" href="/work/">All {work.length} projects →</a>
+        </div>
+        <div class="cards">
+          {featured.map((w) => (
+            <a class="card" href={`/work/${w.slug}/`}>
+              <p class="work-meta">{w.sector} · {w.kind}</p>
+              <h3>{w.title}</h3>
+              <p>{w.summary}</p>
+              <span class="more">Read the case study</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt">
+      <div class="wrap">
         <div class="section-head">
           <p class="kicker">Our standards</p>
           <h2>What you can hold us to</h2>
@@ -116,7 +137,7 @@ const website = {
     </section>
 
     {posts.length > 0 && (
-      <section class="band band-alt">
+      <section class="band">
         <div class="wrap">
           <div class="section-head row">
             <div><p class="kicker">Insights</p><h2>Practical guides</h2></div>

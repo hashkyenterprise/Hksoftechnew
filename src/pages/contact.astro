@@ -36,6 +36,10 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact/
     <aside class="contact-side">
       <h2 class="h3">Prefer email?</h2>
       <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+      <h2 class="h3">Phone and WhatsApp</h2>
+      <p><a href={SITE.phoneHref}>{SITE.phone}</a> · <a href={SITE.whatsapp}>Message on WhatsApp</a></p>
+      <h2 class="h3">Office</h2>
+      <p>{SITE.address.street}<br />{SITE.address.city}, {SITE.address.countryName}</p>
       <h2 class="h3">What happens next</h2>
       <ol class="small-steps">
         <li>We reply to set up a call.</li>

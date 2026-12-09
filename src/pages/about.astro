@@ -2,38 +2,99 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import CTA from '../components/CTA.astro';
+import Icon from '../components/Icon.astro';
 import { breadcrumbSchema } from '../data/schema';
+import { SITE } from '../data/site';
+import { work } from '../data/work';
+import { hubs } from '../data/services';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }];
-// TODO(Hasan): add founder bio, photo, LinkedIn, location and any partner
-// certifications. Only real, verifiable details.
+const sectors = [...new Set(work.map((w) => w.sector))];
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About HK Softech',
+  url: `${SITE.url}/about/`,
+  about: { '@id': `${SITE.url}/#organization` },
+};
 ---
 <Base
-  title="About HK Softech: AI-Native Engineering Studio"
-  description="HK Softech is an AI-native engineering studio founded by Hasan. We combine AI engineering, software development and go-to-market systems."
-  schema={[breadcrumbSchema(crumbs)]}
+  title="About HK Softech: AI-Native Engineering Studio, Karachi"
+  description="HK Softech is an AI-native engineering studio in Karachi, founded by Hasan, building AI, automation, software and growth systems for clients in the UAE, UK and beyond."
+  schema={[breadcrumbSchema(crumbs), aboutSchema]}
 >
   <section class="page-hero dark">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
-      <h1>About HK Softech</h1>
-      <p class="lede">An AI-native engineering studio, founded by Hasan, for businesses that want working systems rather than slide decks.</p>
+      <p class="eyebrow">About us</p>
+      <h1>Engineers who build the whole system, not just one piece</h1>
+      <p class="lede">HK Softech is an AI-native engineering studio founded by {SITE.founder} and based in {SITE.address.city}, {SITE.address.countryName}. We design and build software, AI and automation for businesses in the UAE, the UK and beyond, then help them grow with go-to-market and marketing systems.</p>
     </div>
   </section>
-  <div class="wrap content">
-    <section>
-      <h2>What we believe</h2>
-      <ul class="checks">
-        <li>Start from the business problem, not the technology.</li>
-        <li>Show working progress early and often.</li>
-        <li>Use AI where it earns its place, and say so when it does not.</li>
-        <li>Everything we build is documented and owned by the client.</li>
-        <li>No invented numbers: we report what we measured.</li>
-      </ul>
-    </section>
-    <section>
-      <h2>Small team, connected skills</h2>
-      <p>Most companies hire one vendor for the product, another for automation and a third for marketing, and lose time in the handoffs. We cover AI engineering, software, automation and go-to-market in one team, so the systems are designed to work together from the start.</p>
-    </section>
-  </div>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="about-stats">
+        <div><strong>{work.length}</strong><span>projects in our portfolio</span></div>
+        <div><strong>{sectors.length}</strong><span>sectors, from healthcare to e-commerce</span></div>
+        <div><strong>{hubs.length}</strong><span>connected practices under one roof</span></div>
+        <div><strong>UAE · UK</strong><span>where our recent clients are based</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="wrap two-col-even">
+      <div>
+        <p class="kicker">Our story</p>
+        <h2>Built from real operational problems</h2>
+      </div>
+      <div>
+        <p>HK Softech grew out of hands-on delivery. Our portfolio is made of systems that run day-to-day work: a patient safety observation platform for behavioral health hospitals, a career development platform for a diversified group of companies, an HR data migration, operations and billing portals for healthcare providers, field service software for trade businesses, and storefronts for consumer brands.</p>
+        <p>Across those projects the pattern was the same. The software, the automations around it and the way the business wins customers are usually handled by different vendors who never talk to each other. We set up HK Softech to cover all of it with one team: product engineering, AI, automation, GTM and digital marketing.</p>
+        <p><a class="link-arrow" href="/work/">See our work →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How we work</p>
+        <h2>What you can expect from us</h2>
+      </div>
+      <div class="principles">
+        <div><span class="card-icon"><Icon name="ai-development" /></span><h3>AI-accelerated, engineer-led</h3><p>We use AI tools to move faster, and experienced engineers review, test and own every decision.</p></div>
+        <div><span class="card-icon"><Icon name="software-development" /></span><h3>Clickable before costly</h3><p>For new products we build an interactive prototype first, so every workflow is agreed before back-end work begins.</p></div>
+        <div><span class="card-icon"><Icon name="shield" /></span><h3>You own everything</h3><p>Code, workflows and accounts are set up in your name, and documented for your team.</p></div>
+        <div><span class="card-icon"><Icon name="chart" /></span><h3>Measured, not promised</h3><p>We agree how success is measured before we build and report what we actually measured.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-alt">
+    <div class="wrap two-col-even">
+      <div>
+        <p class="kicker">Leadership</p>
+        <h2>Led by {SITE.founder}, founder</h2>
+      </div>
+      <div>
+        <p>{SITE.founder} founded HK Softech and leads every engagement, from the first discovery call through scoping, delivery and handover. Clients work directly with the person responsible for the result, not through layers of account managers.</p>
+        <p>Talk to {SITE.founder} directly at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or on <a href={SITE.whatsapp}>WhatsApp ({SITE.phone})</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two-col-even">
+      <div>
+        <p class="kicker">Where we are</p>
+        <h2>Karachi-based, working worldwide</h2>
+      </div>
+      <div>
+        <p>Our office is at {SITE.address.street}, {SITE.address.city}, {SITE.address.countryName}. We work remotely with clients across time zones, with regular calls and written progress updates every week.</p>
+        <p><a class="link-arrow" href="/contact/">Book a 30-minute call →</a></p>
+      </div>
+    </div>
+  </section>
   <CTA />
 </Base>

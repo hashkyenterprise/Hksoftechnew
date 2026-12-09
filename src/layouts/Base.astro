@@ -21,7 +21,10 @@ const org = {
   name: SITE.name,
   url: SITE.url,
   email: SITE.email,
+  telephone: SITE.phone,
   description: SITE.tagline,
+  founder: { '@type': 'Person', name: SITE.founder },
+  address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, addressLocality: SITE.address.city, addressCountry: SITE.address.country },
 };
 const graph = [org, ...schema];
 ---
