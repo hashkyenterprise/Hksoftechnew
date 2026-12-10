@@ -3,6 +3,7 @@ import { hubs } from '../data/services';
 import { industries } from '../data/industries';
 import { SITE } from '../data/site';
 import Logo from './Logo.astro';
+import Email from './Email.astro';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -30,7 +31,7 @@ const year = new Date().getFullYear();
       <h2 class="footer-h">Industries</h2>
       <ul>{industries.map((i) => <li><a href={`/industries/${i.slug}/`}>{i.name}</a></li>)}</ul>
       <h2 class="footer-h" style="margin-top:28px">Contact</h2>
-      <ul><li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li><li><a href={SITE.whatsapp}>WhatsApp {SITE.phone}</a></li><li style="color:var(--on-ink-2);font-size:0.95rem">{SITE.address.city}, {SITE.address.countryName}</li></ul>
+      <ul><li><Email /></li><li><a href="/contact/">Contact form</a></li><li style="color:var(--on-ink-2);font-size:0.95rem">{SITE.address.city}, {SITE.address.countryName}</li></ul>
     </div>
   </div>
   <div class="wrap legal">© {year} {SITE.name}. All rights reserved.</div>

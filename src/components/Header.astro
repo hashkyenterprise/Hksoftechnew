@@ -2,6 +2,7 @@
 import { hubs } from '../data/services';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
+import Email from './Email.astro';
 import { SITE } from '../data/site';
 const path = Astro.url.pathname;
 const blurb: Record<string, string> = {
@@ -15,7 +16,7 @@ const blurb: Record<string, string> = {
 <div class="topbar">
   <div class="wrap topbar-inner">
     <span>AI · Software · Automation · GTM · Marketing</span>
-    <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <Email />
   </div>
 </div>
 <header class="site-header">

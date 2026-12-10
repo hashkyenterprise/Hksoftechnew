@@ -1,0 +1,18 @@
+---
+// Spam-safe email link: the address is not in the HTML source. A tiny script
+// decodes it in the browser (reverse + base64), so simple scrapers cannot read it.
+import { SITE } from '../data/site';
+interface Props { label?: string; class?: string }
+const { label, class: cls } = Astro.props;
+---
+<a class:list={['js-email', cls]} href="/contact/" data-e={SITE.emailEncoded} data-label={label ?? ''}>{label ?? 'Email us'}</a>
+<script is:inline>
+  (() => {
+    for (const a of document.querySelectorAll('a.js-email:not([data-ok])')) {
+      const e = atob(a.dataset.e).split('').reverse().join('');
+      a.href = 'mailto:' + e;
+      if (!a.dataset.label) a.textContent = e;
+      a.dataset.ok = '1';
+    }
+  })();
+</script>
