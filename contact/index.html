@@ -19,7 +19,7 @@
       document.querySelectorAll('details.mega[open]').forEach((d) => { if (!d.contains(e.target)) d.removeAttribute('open'); });
     });
   })();
-</script><main id="main"><section class="page-hero dark"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Contact</span></li></ol></nav><h1>Book a 30-minute call</h1><p class="lede">Tell us what you want to build or fix.</p></div></section><div class="wrap content contact-grid"><form id="contact-form" class="form" action="/api/lead" method="post" novalidate><label>Name<input name="name" required maxlength="120" autocomplete="name"></label><label>Work email<input name="email" type="email" required maxlength="200" autocomplete="email"></label><label>Company<input name="company" maxlength="160" autocomplete="organization"></label><label>What do you need help with?<select name="service"><option>AI services</option><option>Automation</option><option>Software development</option><option>GTM services</option><option>Digital marketing</option><option>Not sure yet</option></select></label><label>Tell us about the project<textarea name="message" rows="5" required maxlength="5000"></textarea></label><div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="page" value="/contact/"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGx7eXnIOISmehMj" data-size="flexible"></div><button class="btn" type="submit">Send message</button><p id="form-status" class="form-status" role="status" aria-live="polite"></p><p class="muted small">We reply by email to set up a call. Your details are used only to answer your enquiry.</p></form><aside class="contact-side"><h2 class="h3">Prefer email?</h2><p><a class="js-email" href="/contact/" data-e="bW9jLmhjZXRmb3NraEBuYXNhaA==" data-label>Email us</a><script>
+</script><main id="main"><section class="page-hero dark"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><span aria-current="page">Contact</span></li></ol></nav><h1>Book a 30-minute call</h1><p class="lede">Tell us what you want to build or fix.</p></div></section><div class="wrap content contact-grid"><form id="contact-form" class="form" action="/api/lead" method="post" novalidate><label>Name<input name="name" required maxlength="120" autocomplete="name"></label><label>Work email<input name="email" type="email" required maxlength="200" autocomplete="email"></label><label>Company<input name="company" maxlength="160" autocomplete="organization"></label><label>What do you need help with?<select name="service"><option>AI services</option><option>Automation</option><option>Software development</option><option>GTM services</option><option>Digital marketing</option><option>Not sure yet</option></select></label><label>Tell us about the project<textarea name="message" rows="5" required maxlength="5000"></textarea></label><div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div><input type="hidden" name="page" value="/contact/"><input type="hidden" name="t" value=""><div id="ts-box" data-sitekey="0x4AAAAAAGx7eXnIOISmehMj"></div><button class="btn" type="submit">Send message</button><p id="form-status" class="form-status" role="status" aria-live="polite"></p><p class="muted small">We reply by email to set up a call. Your details are used only to answer your enquiry.</p></form><aside class="contact-side"><h2 class="h3">Prefer email?</h2><p><a class="js-email" href="/contact/" data-e="bW9jLmhjZXRmb3NraEBuYXNhaA==" data-label>Email us</a><script>
   (() => {
     for (const a of document.querySelectorAll('a.js-email:not([data-ok])')) {
       const e = atob(a.dataset.e).split('').reverse().join('');
@@ -28,28 +28,54 @@
       a.dataset.ok = '1';
     }
   })();
-</script></p><h2 class="h3">Office</h2><p>Suite 106, Homeland<br>Karachi, Pakistan</p><h2 class="h3">What happens next</h2><ol class="small-steps"><li>We reply to set up a call.</li><li>On the call we discuss the goal, your tools and the timeline.</li><li>You get a written scope and quote.</li></ol></aside></div><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script><script>
+</script></p><h2 class="h3">Office</h2><p>Suite 106, Homeland<br>Karachi, Pakistan</p><h2 class="h3">What happens next</h2><ol class="small-steps"><li>We reply to set up a call.</li><li>On the call we discuss the goal, your tools and the timeline.</li><li>You get a written scope and quote.</li></ol></aside></div><script>
     (() => {
+      // Spam check (Cloudflare Turnstile) runs only when Send is pressed, so the token is always fresh.
+      // It stays invisible unless Cloudflare needs the visitor to tick a box.
       const form = document.getElementById('contact-form');
       const status = document.getElementById('form-status');
       const btn = form.querySelector('button[type=submit]');
+      const box = document.getElementById('ts-box');
+      const opened = Date.now();
+      let widget = null, pending = null;
+      const say = (msg) => { status.textContent = msg; if (msg) status.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); };
       const ref = new URLSearchParams(location.search).get('from');
       if (ref) form.page.value = ref.slice(0, 300);
-      if (location.search.includes('error=1')) status.textContent = 'Something went wrong. Please try again, or use the email link on this page.';
+      if (location.search.includes('error=1')) say('Something went wrong. Please try again, or use the email link on this page.');
+      const settle = (token) => { if (pending) { pending(token); pending = null; } };
+      window.hkTurnstileReady = () => {
+        widget = window.turnstile.render(box, {
+          sitekey: box.dataset.sitekey, execution: 'execute', appearance: 'interaction-only', size: 'flexible',
+          callback: (t) => settle(t),
+          'error-callback': () => { settle(''); return true; },
+          'expired-callback': () => {},
+        });
+      };
+      const s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=hkTurnstileReady';
+      s.async = true; document.head.appendChild(s);
+      const getToken = () => new Promise((resolve) => {
+        if (!window.turnstile || widget === null) return resolve('');
+        // Allow time for a visitor who has to tick the box; give up after 60 seconds.
+        const timer = setTimeout(() => settle(''), 60000);
+        pending = (t) => { clearTimeout(timer); resolve(t); };
+        try { window.turnstile.reset(widget); window.turnstile.execute(widget); } catch { settle(''); }
+      });
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!form.reportValidity()) return;
+        btn.disabled = true; say('Sending...');
+        const token = await getToken();
+        form.t.value = String(Date.now() - opened);
         const data = Object.fromEntries(new FormData(form).entries());
-        if (!data['cf-turnstile-response']) { status.textContent = 'Please wait a moment for the spam check to finish, then send again.'; return; }
-        btn.disabled = true; status.textContent = 'Sending...';
+        data['cf-turnstile-response'] = token;
         try {
           const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
           const d = await r.json().catch(() => ({}));
-          if (r.ok && d.ok) { location.href = '/thank-you/'; return; }
-          status.textContent = d.error || 'Something went wrong. Please try again.';
-        } catch { status.textContent = 'Network error. Please check your connection and try again.'; }
+          if (r.ok && d.ok) { say('Thanks, your message was sent.'); location.href = '/thank-you/'; return; }
+          say(d.error || 'Something went wrong. Please try again.');
+        } catch { say('Network error. Please check your connection and try again.'); }
         btn.disabled = false;
-        if (window.turnstile) window.turnstile.reset();
       });
     })();
   </script></main><footer class="site-footer"><div class="wrap footer-grid"><div class="footer-brand"><a href="/" class="logo logo-paper" aria-label="HK Softech home"><svg class="logo-mark" width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="8" width="6" height="32" fill="currentColor"></rect><rect x="20" y="8" width="6" height="32" fill="currentColor"></rect><rect x="13" y="21" width="7" height="6" fill="currentColor"></rect><path d="M26 24 39 10M26 24l13 14" stroke="currentColor" stroke-width="6" stroke-linecap="square" fill="none"></path><circle cx="40" cy="9.5" r="4.5" class="logo-dot"></circle><circle cx="40" cy="38.5" r="4.5" class="logo-dot"></circle></svg><span class="logo-word">HK Softech</span></a><p>AI, software and growth systems for ambitious businesses.</p><a class="btn btn-light btn-sm" href="/contact/">Book a 30-minute call</a></div><div><h2 class="footer-h">Services</h2><ul><li><a href="/services/ai-development/">AI services</a></li><li><a href="/services/automation/">Automation</a></li><li><a href="/services/software-development/">Software development</a></li><li><a href="/services/gtm/">GTM services</a></li><li><a href="/services/digital-marketing/">Digital marketing</a></li></ul></div><div><h2 class="footer-h">Company</h2><ul><li><a href="/about/">About</a></li><li><a href="/work/">Our work</a></li><li><a href="/industries/">Industries</a></li><li><a href="/blog/">Insights</a></li><li><a href="/contact/">Contact</a></li></ul></div><div><h2 class="footer-h">Industries</h2><ul><li><a href="/industries/saas/">SaaS companies</a></li><li><a href="/industries/professional-services/">Professional services</a></li><li><a href="/industries/ecommerce/">E-commerce</a></li><li><a href="/industries/agencies/">Agencies</a></li><li><a href="/industries/healthcare/">Healthcare</a></li><li><a href="/industries/field-services/">Field &amp; home services</a></li><li><a href="/industries/hr-people-operations/">HR &amp; people operations</a></li><li><a href="/industries/real-estate/">Real estate</a></li></ul><h2 class="footer-h" style="margin-top:28px">Contact</h2><ul><li><a class="js-email" href="/contact/" data-e="bW9jLmhjZXRmb3NraEBuYXNhaA==" data-label>Email us</a><script>
