@@ -22,19 +22,19 @@ async function readForm(request) {
 }
 
 async function verifyTurnstile(env, token, ip) {
-  if (!token) return false;
+  if (!token) return { ok: false, codes: ['missing-token'] };
   const body = new FormData();
   body.append('secret', env.TURNSTILE_SECRET);
   body.append('response', token);
   if (ip) body.append('remoteip', ip);
   const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
   const d = await r.json();
-  return d.success === true;
+  return { ok: d.success === true, codes: d['error-codes'] || [], hostname: d.hostname || '' };
 }
 
 async function sendLeadEmail(env, lead) {
   if (!env.HMAIL_TOKEN || !env.MAILBOX_ID) return { sent: false, reason: 'email not configured' };
-  const subject = `New lead: ${lead.service} - ${lead.company || lead.name}`;
+  const subject = `${lead.unverified ? '[Unverified] ' : ''}New lead: ${lead.service} - ${lead.company || lead.name}`;
   const text = [
     'New enquiry from hksoftech.com',
     '',
@@ -96,8 +96,17 @@ async function handleLead(request, env, ctx) {
   if (!lead.name || !EMAIL_RE.test(lead.email) || lead.message.length < 5)
     return done(false, 'Please add your name, a valid email and a short message.');
 
-  if (!(await verifyTurnstile(env, clean(data['cf-turnstile-response'], 4096), ip)))
-    return done(false, 'Spam check failed. Please refresh the page and try again.', 403);
+  const ts = await verifyTurnstile(env, clean(data['cf-turnstile-response'], 4096), ip);
+  if (!ts.ok) {
+    // Keep a short log of failed checks (7 days) to diagnose real visitors being blocked.
+    ctx.waitUntil(env.LEADS.put(`fail:${lead.at}`, JSON.stringify({ codes: ts.codes, hostname: ts.hostname, ua: (request.headers.get('user-agent') || '').slice(0, 200), country: lead.country }), { expirationTtl: 604800 }));
+    // Don't lose a real lead because the check could not run (blocked script, old browser, flaky network).
+    // Accept it as "unverified" only if it looks human: form open 4+ seconds and at most 2 links.
+    const elapsed = parseInt(clean(data.t, 12), 10) || 0;
+    const links = (lead.message.match(/https?:\/\//gi) || []).length;
+    if (elapsed < 4000 || links > 2) return done(false, 'The spam check did not pass. Please try again in a moment.', 403);
+    lead.unverified = true;
+  }
 
   // Per-IP limit (best effort): at most MAX_PER_HOUR submissions an hour.
   const rlKey = `rl:${ip}:${lead.at.slice(0, 13)}`;
