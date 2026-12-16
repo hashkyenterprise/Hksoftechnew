@@ -2,6 +2,7 @@
 import ServicePage from '../../components/ServicePage.astro';
 import { industries, type Industry } from '../../data/industries';
 import { findHub } from '../../data/services';
+import { work, SHOW_CLIENT_NAMES } from '../../data/work';
 
 export function getStaticPaths() {
   return industries.map((i) => ({ params: { slug: i.slug }, props: { ind: i } }));
@@ -17,5 +18,11 @@ const children = ind.services.map(({ hub, sub }) => {
   const p = sub ? h.subs.find((s) => s.slug === sub)! : h;
   return { name: p.name, href: sub ? `/services/${hub}/${sub}/` : `/services/${hub}/`, text: p.intro };
 });
+const caseStudies = (ind.work ?? []).map((slug) => {
+  const w = work.find((x) => x.slug === slug);
+  if (!w) throw new Error(`Unknown case study ${slug} on industry ${ind.slug}`);
+  return { title: w.title, href: `/work/${w.slug}/`, text: w.summary, tag: [SHOW_CLIENT_NAMES && w.client, w.kind].filter(Boolean).join(' · ') };
+});
+const related = (ind.reading ?? []);
 ---
-<ServicePage page={ind} crumbs={crumbs} children={children} childrenHeading="Services that fit" />
+<ServicePage page={ind} crumbs={crumbs} children={children} childrenHeading="Services that fit" caseStudies={caseStudies} related={related} />
