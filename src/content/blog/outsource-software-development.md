@@ -50,7 +50,7 @@ These are non-negotiable, and a good partner will agree without hesitation:
 
 ## 5. Set the working rhythm
 
-- **Time-zone overlap:** two to four shared hours a day is enough for most projects.
+- **Time-zone overlap:** two to four shared hours a day is enough for most projects. See [how we handle time zones and data rules by region](/working-with-us/).
 - **Weekly demo:** working software, not slides.
 - **Written weekly update:** what was done, what is next, what is blocked.
 - **One decision-maker on your side** who can answer questions within a day.
