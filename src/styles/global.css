@@ -263,3 +263,24 @@ a.card:hover h3 { color: var(--signal-text); }
 .work-shot figcaption { padding: 10px 16px; font-size: 0.85rem; color: var(--ink-3); border-top: 1px solid var(--line); }
 .card-shot { display: block; width: calc(100% + 60px); max-width: none; margin: -30px -30px 20px; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
 @media (max-width: 640px) { .card-shot { width: calc(100% + 52px); margin: -26px -26px 18px; } }
+/* Conversion additions (2026-12-16) */
+.nav-cta-mobile { margin-left: auto; margin-right: 6px; padding: 9px 14px; font-size: 0.88rem; }
+.nav-cta-mobile::after { content: none; }
+@media (min-width: 1000px) { .nav-cta-mobile { display: none; } }
+@media (max-width: 360px) { .nav-cta-mobile { padding: 8px 10px; font-size: 0.82rem; } }
+.cta-note { font-size: 0.95rem !important; color: var(--on-ink-2); }
+.cta-note a { color: #fff; }
+.side-note { margin: 12px 0 0; font-size: 0.88rem; }
+.hero-note { margin: 18px 0 0; font-size: 0.95rem; color: var(--ink-3); }
+.proof { margin: 28px 0 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: rgba(255,255,255,0.7); font-size: 0.95rem; color: var(--ink-2); max-width: 62ch; }
+.proof strong { color: var(--ink); }
+.zones { width: 100%; border-collapse: collapse; font-size: 0.95rem; margin: 8px 0 12px; }
+.zones th, .zones td { border: 1px solid var(--line-2); padding: 10px 14px; text-align: left; vertical-align: top; }
+.zones th { background: var(--paper-2); color: var(--ink); }
+.table-scroll { overflow-x: auto; }
+.region-grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.region-grid .card h3 { font-size: 1.12rem; }
+.region-grid .card p, .region-grid .card li { font-size: 0.95rem; color: var(--ink-3); }
+.region-grid .card ul { padding-left: 18px; margin: 0 0 0.8em; }
+.hero h1 { max-width: 15ch; }
+@media (max-width: 999px) { .hero-panel { display: none; } .stack { margin-top: 48px; } }

@@ -557,7 +557,7 @@ export const extraSubs: Record<string, Page[]> = {
         {
           heading: 'LinkedIn ads plus outbound',
           body:
-            'Running ads to the same account list your sales team is contacting helps buyers recognise your name before a call. We coordinate both so they support each other.',
+            'Running ads to the same account list your sales team is contacting helps buyers recognize your name before a call. We coordinate both so they support each other.',
         },
         process,
       ],

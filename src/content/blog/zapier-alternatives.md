@@ -32,7 +32,7 @@ A visual automation platform with a polished scenario editor and a very large ap
 
 ### Microsoft Power Automate
 
-Microsoft's automation platform, closely integrated with Outlook, Teams, SharePoint, Excel and Dynamics. It suits organisations standardised on Microsoft 365, and also offers desktop automation (RPA) for older systems.
+Microsoft's automation platform, closely integrated with Outlook, Teams, SharePoint, Excel and Dynamics. It suits organizations standardized on Microsoft 365, and also offers desktop automation (RPA) for older systems.
 
 ### Pipedream
 
@@ -44,7 +44,7 @@ An open-source automation tool with a simple editor and a self-hosted option. It
 
 ### Workato
 
-An enterprise integration and automation platform with strong governance and security features. It suits large organisations automating across many departments, with budgets to match.
+An enterprise integration and automation platform with strong governance and security features. It suits large organizations automating across many departments, with budgets to match.
 
 ## How to choose in practice
 

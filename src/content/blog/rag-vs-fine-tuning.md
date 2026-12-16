@@ -7,7 +7,7 @@ faq:
   - q: "Is RAG better than fine-tuning?"
     a: "Neither is better in general; they solve different problems. RAG gives a model access to knowledge it does not have, such as your documents. Fine-tuning changes how a model behaves, such as its format, tone or a narrow task. Most business projects that are about knowledge start with RAG."
   - q: "Can you combine RAG and fine-tuning?"
-    a: "Yes. A fine-tuned model can still use retrieval. Teams usually add fine-tuning only after a RAG and prompting approach has been measured and a specific behaviour still falls short."
+    a: "Yes. A fine-tuned model can still use retrieval. Teams usually add fine-tuning only after a RAG and prompting approach has been measured and a specific behavior still falls short."
 ---
 
 **Use RAG when the model needs to know things: your documents, products, policies or data that changes. Use fine-tuning when the model needs to behave differently: follow a strict format, adopt a style, or perform one narrow task more reliably or cheaply.** Most business AI projects are knowledge problems, so most should start with RAG and good prompting.
@@ -16,7 +16,7 @@ faq:
 
 **Retrieval-augmented generation (RAG)** adds a search step before the model answers. The system finds the most relevant passages in your content and puts them into the prompt, and the model answers using them. The model itself is unchanged.
 
-**Fine-tuning** continues training a model on examples of the inputs and outputs you want. The model's behaviour changes, but it does not gain a reliable, updatable store of facts.
+**Fine-tuning** continues training a model on examples of the inputs and outputs you want. The model's behavior changes, but it does not gain a reliable, updatable store of facts.
 
 ## Side by side
 
@@ -39,7 +39,7 @@ faq:
 
 - Outputs must follow a precise structure every time and prompting is not reliable enough.
 - A high-volume, narrow task could run on a smaller, cheaper fine-tuned model.
-- You have hundreds or more high-quality examples of the exact behaviour you want.
+- You have hundreds or more high-quality examples of the exact behavior you want.
 
 ## The order we recommend
 

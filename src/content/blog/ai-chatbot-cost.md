@@ -16,7 +16,7 @@ faq:
 
 ## 1. Scope: answering versus doing
 
-- **Answering only:** the chatbot replies from approved content, such as your help centre, policies and product pages. This is the cheapest kind.
+- **Answering only:** the chatbot replies from approved content, such as your help center, policies and product pages. This is the cheapest kind.
 - **Doing:** the chatbot takes actions, such as checking an order, creating a ticket or booking a call. Each action needs an integration, permission rules and tests. At this point it is closer to an AI agent; see [AI agent vs chatbot](/blog/ai-agent-vs-chatbot/).
 
 ## 2. Knowledge sources
@@ -50,7 +50,7 @@ Model providers bill per token, roughly the amount of text read and written. Mon
 | Upfront cost | Low | Higher |
 | Monthly cost | Subscription, often per conversation or seat | Model usage plus hosting |
 | Actions in your systems | Limited to the platform's integrations | Anything with an API |
-| Control over data and behaviour | Limited | Full |
+| Control over data and behavior | Limited | Full |
 
 Start with a platform if you only need answers from public content. Build custom when the chatbot must act in your systems, follow strict rules or handle personal data.
 

@@ -5,6 +5,7 @@ import FAQ from './FAQ.astro';
 import CTA from './CTA.astro';
 import type { Page } from '../data/services';
 import { breadcrumbSchema, faqSchema, serviceSchema } from '../data/schema';
+import { CTA_LABEL, contactHref } from '../data/site';
 
 interface Props {
   page: Page;
@@ -29,7 +30,7 @@ const path = crumbs[crumbs.length - 1].href;
       <h1>{page.h1}</h1>
       <p class="lede">{page.intro}</p>
       <div class="hero-actions">
-        <a class="btn" href="/contact/">Book a 30-minute call</a>
+        <a class="btn" href={contactHref(path)}>{CTA_LABEL}</a>
       </div>
     </div>
   </section>
@@ -103,8 +104,9 @@ const path = crumbs[crumbs.length - 1].href;
    <aside class="side-col">
     <div class="side-card">
       <h2 class="h4">Talk to an engineer</h2>
-      <p>Get a straight answer on scope, approach and cost in a 30-minute call.</p>
-      <a class="btn btn-block" href="/contact/">Book a call</a>
+      <p>Get a straight answer on scope, approach and cost in a free 30-minute call, held in your working hours.</p>
+      <a class="btn btn-block" href={contactHref(path)}>{CTA_LABEL}</a>
+      <p class="side-note"><a href="/working-with-us/">Time zones, data protection and contracts</a></p>
     </div>
     {children.length > 0 && (
       <div class="side-card">

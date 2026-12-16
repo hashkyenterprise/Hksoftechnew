@@ -4,7 +4,7 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTA from '../../components/CTA.astro';
 import { work, SHOW_CLIENT_NAMES, type Work } from '../../data/work';
 import { breadcrumbSchema } from '../../data/schema';
-import { SITE } from '../../data/site';
+import { SITE, CTA_LABEL, contactHref } from '../../data/site';
 
 export function getStaticPaths() {
   return work.map((w) => ({ params: { slug: w.slug }, props: { w } }));
@@ -96,7 +96,7 @@ const schema = {
       <div class="side-card">
         <h2 class="h4">Need something similar?</h2>
         <p>Tell us about your workflow and get a straight answer on scope and approach.</p>
-        <a class="btn btn-block" href="/contact/">Book a call</a>
+        <a class="btn btn-block" href={contactHref(Astro.url.pathname)}>{CTA_LABEL}</a>
       </div>
     </aside>
   </div>

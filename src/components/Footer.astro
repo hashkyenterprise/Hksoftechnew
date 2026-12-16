@@ -1,7 +1,7 @@
 ---
 import { hubs } from '../data/services';
 import { industries } from '../data/industries';
-import { SITE } from '../data/site';
+import { SITE, CTA_LABEL, contactHref } from '../data/site';
 import Logo from './Logo.astro';
 import Email from './Email.astro';
 const year = new Date().getFullYear();
@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
     <div class="footer-brand">
       <Logo tone="paper" />
       <p>{SITE.tagline}.</p>
-      <a class="btn btn-light btn-sm" href="/contact/">Book a 30-minute call</a>
+      <a class="btn btn-light btn-sm" href={contactHref(Astro.url.pathname)}>{CTA_LABEL}</a>
     </div>
     <div>
       <h2 class="footer-h">Services</h2>
@@ -23,6 +23,7 @@ const year = new Date().getFullYear();
         <li><a href="/about/">About</a></li>
         <li><a href="/work/">Our work</a></li>
         <li><a href="/industries/">Industries</a></li>
+        <li><a href="/working-with-us/">Working with us</a></li>
         <li><a href="/blog/">Insights</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>

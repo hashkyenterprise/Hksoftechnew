@@ -7,7 +7,7 @@ import FAQ from '../components/FAQ.astro';
 import Icon from '../components/Icon.astro';
 import { hubs } from '../data/services';
 import { faqSchema } from '../data/schema';
-import { SITE } from '../data/site';
+import { SITE, CTA_LABEL } from '../data/site';
 import { getCollection } from 'astro:content';
 
 const posts = (await getCollection('blog')).sort((a, b) => +b.data.published - +a.data.published).slice(0, 3);
@@ -26,7 +26,15 @@ const faq = [
   },
   {
     q: 'How do we get started?',
-    a: 'Book a 30-minute call. We discuss the goal, then send a written scope with what we will build, how we will measure it and what it costs.',
+    a: 'Request a free 30-minute call through the contact form. We discuss the goal, then send a written scope with what we will build, how we will measure it and what it costs.',
+  },
+  {
+    q: 'Do you work with clients outside Pakistan?',
+    a: 'Yes. Our clients include businesses in the United States, the United Kingdom and the UAE, and we work with teams anywhere. Projects run remotely, with a weekly demo, written updates and calls scheduled in your working hours.',
+  },
+  {
+    q: 'How do you handle data protection, such as GDPR?',
+    a: 'We build inside accounts you own, give our team only the access a task needs, and test with sample data rather than real customer records wherever possible. We can sign your data processing agreement. Our working with us page explains what this means under UK and EU GDPR, US state privacy laws and HIPAA, the Australian and New Zealand Privacy Acts, and the UAE and Saudi data protection laws.',
   },
 ];
 const website = {
@@ -45,13 +53,15 @@ const website = {
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">HK Softech — AI-native engineering studio</p>
-        <h1>AI, software and growth systems, <em>built as one.</em></h1>
-        <p class="lede">We build AI agents, workflow automations and custom software, then the go-to-market engine that brings in customers. One team, one connected system, no black boxes.</p>
+        <p class="eyebrow">AI-native engineering studio, working worldwide</p>
+        <h1>AI agents, software and growth systems, <em>built as one.</em></h1>
+        <p class="lede">We design, build and hand over AI agents, workflow automations, web apps and SaaS products, plus the go-to-market engine that sells them. One accountable team, a written scope and price before work starts, and you own everything we build.</p>
         <div class="hero-actions">
-          <a class="btn" href="/contact/">Book a 30-minute call</a>
-          <a class="btn btn-ghost" href="/services/">Explore services</a>
+          <a class="btn" href="/contact/?from=%2F">{CTA_LABEL}</a>
+          <a class="btn btn-ghost" href="/work/">See our work</a>
         </div>
+        <p class="hero-note">Free 30-minute call, scheduled in your working hours, wherever you are.</p>
+        <p class="proof"><strong>{work.length} delivered projects</strong>, each with a case study, for clients including Compass Drug Screening (United States), Mitchell HR Partners (United Kingdom) and ABRE Facilities Management (UAE). <a href="/work/">Browse the work</a></p>
       </div>
       <div class="hero-panel" aria-hidden="true">
         <p class="panel-title">One connected system</p>
@@ -99,6 +109,7 @@ const website = {
           <li><h3>Build, show, refine</h3><p>You see working progress every week. AI speeds up the build; experienced engineers make the decisions.</p></li>
           <li><h3>Launch and hand over</h3><p>We test the critical paths, document everything and hand over code and workflows you own.</p></li>
         </ol>
+        <p class="small" style="margin-top:28px"><a class="link-arrow" href="/working-with-us/">Working with us from anywhere: time zones, data protection, contracts and payment →</a></p>
       </div>
     </section>
 

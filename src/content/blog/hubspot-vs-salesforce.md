@@ -1,18 +1,18 @@
 ---
 title: "HubSpot vs Salesforce for small B2B teams: an honest comparison"
-description: "HubSpot vs Salesforce for B2B teams of 5 to 50: ease of use, total cost, customisation, marketing, reporting and the hidden admin cost, with a clear recommendation for each situation."
+description: "HubSpot vs Salesforce for B2B teams of 5 to 50: ease of use, total cost, customization, marketing, reporting and the hidden admin cost, with a clear recommendation for each situation."
 published: 2026-12-16
 service: gtm
 faq:
   - q: "Is HubSpot better than Salesforce for a small business?"
-    a: "For most B2B teams under about 50 people without a dedicated CRM administrator, yes. HubSpot is quicker to set up, easier for reps to adopt and includes strong marketing tools. Salesforce wins when you need deep customisation, complex sales processes or have an admin to run it."
+    a: "For most B2B teams under about 50 people without a dedicated CRM administrator, yes. HubSpot is quicker to set up, easier for reps to adopt and includes strong marketing tools. Salesforce wins when you need deep customization, complex sales processes or have an admin to run it."
   - q: "Is Salesforce more expensive than HubSpot?"
     a: "The licence price is only part of it. Salesforce usually needs more paid setup and ongoing administration, while HubSpot costs rise with seats, higher tiers and marketing contacts. Compare the total cost over two to three years, including people, not just the per-seat price."
   - q: "Can I switch from HubSpot to Salesforce later?"
     a: "Yes. Companies often start on HubSpot and move to Salesforce as their sales process becomes more complex. Data migration is routine, but workflows and reports have to be rebuilt, so plan a few weeks for it."
 ---
 
-**For most B2B teams of 5 to 50 people, HubSpot is the better first CRM**: reps adopt it quickly, marketing and sales share one database, and you do not need a full-time administrator. **Salesforce is the better choice** when your sales process is complex, you need heavy customisation or industry-specific features, or you already have someone who can administer it. The deciding factor is usually not features. It is who will run the CRM every week.
+**For most B2B teams of 5 to 50 people, HubSpot is the better first CRM**: reps adopt it quickly, marketing and sales share one database, and you do not need a full-time administrator. **Salesforce is the better choice** when your sales process is complex, you need heavy customization or industry-specific features, or you already have someone who can administer it. The deciding factor is usually not features. It is who will run the CRM every week.
 
 ## The short comparison
 
@@ -21,7 +21,7 @@ faq:
 | Best for | Small and mid-size B2B teams, marketing-led growth | Complex sales processes, larger or fast-scaling teams |
 | Setup | Days to weeks, often without a consultant | Weeks to months, usually with an admin or partner |
 | Ease of use | Very easy for reps | Powerful, but steeper learning curve |
-| Customisation | Good, within HubSpot's structure | Almost unlimited, including custom objects and code |
+| Customization | Good, within HubSpot's structure | Almost unlimited, including custom objects and code |
 | Marketing tools | Built in (Marketing Hub) | Separate products, often extra cost |
 | Free option | Free CRM with core features | Free suite for very small teams, with tighter limits |
 | Ecosystem | Large app marketplace | The largest CRM ecosystem and talent pool |
@@ -41,7 +41,7 @@ Both vendors change prices and packaging often, so check their current pricing p
 
 Estimate three years of licences plus setup plus the hours your team, or a partner, will spend administering the system. That number, not the per-seat price, is the real comparison.
 
-## Customisation and complex processes
+## Customization and complex processes
 
 Salesforce is a platform as much as a CRM. You can model almost any process with custom objects, approval flows, territory management and code. If you sell through partners, run complex quoting or need industry clouds for financial services or healthcare, Salesforce handles it natively.
 

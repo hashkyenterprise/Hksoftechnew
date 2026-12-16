@@ -3,7 +3,7 @@ import { hubs } from '../data/services';
 import Icon from './Icon.astro';
 import Logo from './Logo.astro';
 import Email from './Email.astro';
-import { SITE } from '../data/site';
+import { SITE, CTA_LABEL, contactHref } from '../data/site';
 const path = Astro.url.pathname;
 const blurb: Record<string, string> = {
   'ai-development': 'Agents, chatbots and LLM apps',
@@ -22,6 +22,7 @@ const blurb: Record<string, string> = {
 <header class="site-header">
   <div class="wrap nav">
     <Logo />
+    <a class="btn btn-sm nav-cta-mobile" href={contactHref(path)}>Free call</a>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
       <nav aria-label="Main" id="main-nav" class="main-nav">
         <ul class="nav-list">
@@ -47,7 +48,7 @@ const blurb: Record<string, string> = {
           <li><a href="/industries/" class:list={[{ active: path.startsWith('/industries') }]}>Industries</a></li>
           <li><a href="/blog/" class:list={[{ active: path.startsWith('/blog') }]}>Insights</a></li>
           <li><a href="/about/" class:list={[{ active: path === '/about/' }]}>About</a></li>
-          <li class="nav-cta"><a href="/contact/" class="btn btn-sm">Start a project</a></li>
+          <li class="nav-cta"><a href={contactHref(path)} class="btn btn-sm">{CTA_LABEL}</a></li>
         </ul>
       </nav>
   </div>

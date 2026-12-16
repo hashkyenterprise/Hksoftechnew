@@ -55,7 +55,7 @@ Zapier connects to more apps than any other no-code platform, and niche tools of
 
 ## AI features
 
-Both platforms let you call large language models from OpenAI, Anthropic and others inside a workflow, and both now offer AI agent features. For a step such as "summarise this email and classify it", either works. For agents that make decisions across many tools, you need careful design, logging and human approval steps whichever platform you use. Our guide to [what drives the cost of building an AI agent](/blog/ai-agent-cost-drivers/) explains why.
+Both platforms let you call large language models from OpenAI, Anthropic and others inside a workflow, and both now offer AI agent features. For a step such as "summarize this email and classify it", either works. For agents that make decisions across many tools, you need careful design, logging and human approval steps whichever platform you use. Our guide to [what drives the cost of building an AI agent](/blog/ai-agent-cost-drivers/) explains why.
 
 ## When neither is the right answer
 

@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import CTA from '../components/CTA.astro';
+import FAQ from '../components/FAQ.astro';
+import { breadcrumbSchema, faqSchema } from '../data/schema';
+import { CTA_LABEL } from '../data/site';
+
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Working with us', href: '/working-with-us/' }];
+
+// Legal facts checked 2026-12-16 against official or law-firm sources:
+// OAIC (APP 1 automated decisions, 10 Dec 2026), NZ Ministry of Justice (IPP 3A, 1 May 2026),
+// DLA Piper / Morgan Lewis (UAE PDPL regulations still not issued), CMS / Clyde & Co (Saudi PDPL
+// enforceable 14 Sep 2024), European Commission adequacy list (no decision for Pakistan).
+// Re-check before changing dates or legal statements. This page is not legal advice.
+const faq = [
+  {
+    q: 'Can I hire a software and AI agency based outside my country?',
+    a: 'Yes. The practical questions are time zones, who can access your data, and what the contract says about ownership and payment. This page answers each of them. Most projects need no special approval, but if you handle health, financial or government data, check your sector rules first; we will ask about this on the first call.',
+  },
+  {
+    q: 'Will you sign our NDA and data processing agreement?',
+    a: 'Yes. Send them before or after the first call. For UK and EU clients the agreement can include the transfer clauses your lawyers require, such as the EU Standard Contractual Clauses or the UK International Data Transfer Addendum.',
+  },
+  {
+    q: 'Where will our data be stored?',
+    a: 'In your own accounts and in the region you choose. We set up hosting, databases and AI services under your company, so your data stays where your rules require and you keep control when the project ends.',
+  },
+  {
+    q: 'Do you use our data to train AI models?',
+    a: 'No. We use the business APIs of AI providers such as OpenAI and Anthropic, which do not use your inputs to train their models by default, and we connect them through your own account where you prefer.',
+  },
+  {
+    q: 'What currency do you quote in, and how is payment structured?',
+    a: 'Every quote states the currency, the total and the payment milestones in writing before work starts, so there are no surprises on exchange rates or extra fees. Tell us on the call if you need to pay in a particular currency or by a particular method.',
+  },
+  {
+    q: 'What if our hours barely overlap?',
+    a: 'Most of the work does not need overlap. You get a recorded demo and a written update each week, and decisions are collected in one shared document. We hold live calls in your working hours, usually early morning or evening Karachi time for the Americas, Australia and New Zealand.',
+  },
+];
+---
+<Base
+  title="Working With HK Softech From Anywhere: Time Zones, Data, Contracts"
+  description="How HK Softech works with clients in the US, UK, Europe, Australia, New Zealand and the Middle East: call hours, GDPR and other data protection laws, ownership and payment."
+  schema={[breadcrumbSchema(crumbs), faqSchema(faq)]}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>Working with us from anywhere</h1>
+      <p class="lede">We are based in Karachi and work with clients across the world. Here is exactly how that works: when we can talk, how we handle your data under your local laws, and what you get in writing.</p>
+      <div class="hero-actions"><a class="btn" href="/contact/?from=%2Fworking-with-us%2F">{CTA_LABEL}</a></div>
+    </div>
+  </section>
+
+  <div class="wrap content">
+    <section class="band" style="padding-bottom:40px">
+      <div class="section-head">
+        <p class="kicker">Time zones</p>
+        <h2>When we can talk</h2>
+        <p class="section-lede">Karachi runs on Pakistan Standard Time, UTC+5, with no daylight saving. We hold calls in your working hours. The table shows typical call windows; where your clocks change, the difference moves by an hour.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="zones">
+          <thead><tr><th scope="col">Where you are</th><th scope="col">Difference from Karachi</th><th scope="col">Typical call window (your time)</th></tr></thead>
+          <tbody>
+            <tr><td>UAE, Oman</td><td>Karachi is 1 hour ahead</td><td>Any time in your working day</td></tr>
+            <tr><td>Saudi Arabia, Qatar, Kuwait, Bahrain</td><td>Karachi is 2 hours ahead</td><td>Any time in your working day</td></tr>
+            <tr><td>United Kingdom, Ireland</td><td>Karachi is 5 hours ahead (4 in British Summer Time)</td><td>Morning to early afternoon</td></tr>
+            <tr><td>Central Europe</td><td>Karachi is 4 hours ahead (3 in summer time)</td><td>Morning to mid afternoon</td></tr>
+            <tr><td>US and Canada, Eastern</td><td>Karachi is 10 hours ahead (9 in daylight time)</td><td>Early to mid morning</td></tr>
+            <tr><td>US and Canada, Pacific</td><td>Karachi is 13 hours ahead (12 in daylight time)</td><td>Early morning, or late afternoon by arrangement</td></tr>
+            <tr><td>Australia, Perth</td><td>Perth is 3 hours ahead</td><td>Late morning to end of day</td></tr>
+            <tr><td>Australia, Sydney and Melbourne</td><td>Sydney is 5 hours ahead (6 in daylight time)</td><td>Afternoon</td></tr>
+            <tr><td>New Zealand</td><td>New Zealand is 7 hours ahead (8 in daylight time)</td><td>Mid to late afternoon</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small">Between calls, work runs asynchronously: a recorded demo and a written update every week, and one shared document where questions and decisions are logged, so nobody waits a day for an answer that could be written down.</p>
+    </section>
+
+    <section class="band band-alt" style="margin:0 -28px;padding-left:28px;padding-right:28px">
+      <div class="section-head">
+        <p class="kicker">Data protection</p>
+        <h2>How we handle your data under your local laws</h2>
+        <p class="section-lede">Three rules apply on every project, wherever you are. Then each region adds its own points, summarized below so you know what to ask any supplier, including us.</p>
+      </div>
+      <ul class="checks" style="margin-bottom:40px">
+        <li><strong>Your accounts, your region.</strong> Hosting, databases, CRMs and AI services are set up under your company, in the region you choose.</li>
+        <li><strong>Least access.</strong> Our team gets only the access a task needs, and you can remove it at any time.</li>
+        <li><strong>Sample data first.</strong> We build and test with sample or masked data wherever possible, and touch real customer records only when a task requires it.</li>
+      </ul>
+      <div class="region-grid">
+        <div class="card">
+          <h3>United Kingdom and European Union</h3>
+          <p>The UK GDPR and Data Protection Act 2018 (as amended by the Data (Use and Access) Act 2025) and the EU GDPR apply. When a supplier outside the UK or EEA can access personal data, that counts as an international transfer. Pakistan has no adequacy decision, so the transfer needs safeguards.</p>
+          <p>What we do: keep data in your UK or EU hosted accounts, and sign a data processing agreement that includes the EU Standard Contractual Clauses or the UK Addendum where our access counts as a transfer.</p>
+        </div>
+        <div class="card">
+          <h3>United States</h3>
+          <p>There is no single federal privacy law. California (CCPA, as amended by the CPRA) and a growing number of other states have their own, and HIPAA governs health information handled by healthcare providers, plans and their business associates.</p>
+          <p>What we do: for health data, build only on services covered by your cloud provider's business associate agreement, keep protected health information out of development environments, and discuss a business associate agreement with us at scoping.</p>
+        </div>
+        <div class="card">
+          <h3>Australia</h3>
+          <p>The Privacy Act 1988 and the Australian Privacy Principles apply to most businesses with annual turnover above A$3 million, and to health service providers of any size. Under APP 8, if you disclose personal information to an overseas supplier, you generally stay accountable for how it is handled. From 10 December 2026, privacy policies must explain significant decisions made by automated systems, including AI.</p>
+          <p>What we do: work in your Australian-hosted accounts, document how any AI feature makes or supports decisions, so your privacy policy can describe it accurately.</p>
+        </div>
+        <div class="card">
+          <h3>New Zealand</h3>
+          <p>The Privacy Act 2020 applies. IPP 12 limits disclosing personal information overseas unless the recipient protects it to comparable standards. Since 1 May 2026, IPP 3A requires you to tell people when you collect their information from someone other than them, which matters for lead lists and data enrichment.</p>
+          <p>What we do: flag where an automation or outbound campaign collects personal information indirectly, and build the notice step into the workflow.</p>
+        </div>
+        <div class="card">
+          <h3>United Arab Emirates</h3>
+          <p>The federal Personal Data Protection Law (Federal Decree-Law No. 45 of 2021) is in force, but its implementing regulations have still not been issued. The DIFC and ADGM free zones have their own GDPR-style data protection laws, and sector rules, such as those for health data, can require data to stay inside the UAE.</p>
+          <p>What we do: confirm which regime applies to you (federal, DIFC, ADGM or sector rules) and host in a UAE region when your data must stay in the country.</p>
+        </div>
+        <div class="card">
+          <h3>Saudi Arabia</h3>
+          <p>The Personal Data Protection Law has been enforceable since 14 September 2024 and is supervised by SDAIA. Its transfer regulations restrict sending personal data outside the Kingdom without a legal basis and safeguards.</p>
+          <p>What we do: keep personal data in Saudi-hosted accounts where required, and limit our access to what the transfer rules allow.</p>
+        </div>
+      </div>
+      <p class="muted small" style="margin-top:24px">Somewhere else? Tell us your country and sector on the first call and we will work to your rules. This page is a practical summary, not legal advice; your own counsel has the final word.</p>
+    </section>
+
+    <section class="band" style="padding-bottom:24px">
+      <div class="section-head">
+        <p class="kicker">In writing</p>
+        <h2>Contracts, ownership and payment</h2>
+      </div>
+      <ul class="checks">
+        <li><strong>A written scope and price before work starts.</strong> What we will build, how success is measured, the timeline and the cost.</li>
+        <li><strong>You own the work.</strong> Code, workflows and accounts are in your name from day one, with documentation and a walkthrough recording at handover.</li>
+        <li><strong>Clear money terms.</strong> Every quote states the currency, the total and the payment milestones, so exchange rates and fees are settled up front.</li>
+        <li><strong>Your paperwork welcome.</strong> We sign NDAs and data processing agreements, and can work under your supplier terms.</li>
+      </ul>
+    </section>
+
+    <div class="narrow-faq" style="padding-left:0">
+      <FAQ items={faq} />
+    </div>
+  </div>
+  <CTA heading="Ready to talk?" text="Tell us where you are and what you want to build. We will reply by email with call times in your working hours." />
+</Base>
