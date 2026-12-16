@@ -73,6 +73,8 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact/
         widget = window.turnstile.render(box, {
           sitekey: box.dataset.sitekey, execution: 'execute', appearance: 'interaction-only', size: 'flexible',
           callback: (t) => settle(t),
+          'before-interactive-callback': () => say('Please tick the box below to confirm you are human.'),
+          'after-interactive-callback': () => say('Sending...'),
           'error-callback': () => { settle(''); return true; },
           'expired-callback': () => {},
         });
@@ -82,8 +84,8 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact/
       s.async = true; document.head.appendChild(s);
       const getToken = () => new Promise((resolve) => {
         if (!window.turnstile || widget === null) return resolve('');
-        // Allow time for a visitor who has to tick the box; give up after 60 seconds.
-        const timer = setTimeout(() => settle(''), 60000);
+        // Allow time for a visitor who has to tick the box; give up after 45 seconds.
+        const timer = setTimeout(() => settle(''), 45000);
         pending = (t) => { clearTimeout(timer); resolve(t); };
         try { window.turnstile.reset(widget); window.turnstile.execute(widget); } catch { settle(''); }
       });
