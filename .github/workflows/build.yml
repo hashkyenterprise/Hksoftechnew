@@ -1,7 +1,8 @@
 name: Build and publish
 # Builds the Astro site and pushes the static output to the `deploy` branch.
 # Hostinger auto-deploys the `deploy` branch on every push.
-# Indexing stays OFF unless the repository variable SITE_STAGE is "production".
+# Launched on hksoftech.com 2026-12-14: builds are production (indexable) by default.
+# To build a hidden test version, set the repository variable SITE_STAGE to "staging".
 on:
   push:
     branches: [main]
@@ -23,7 +24,7 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          SITE_STAGE: ${{ vars.SITE_STAGE }}
+          SITE_STAGE: ${{ vars.SITE_STAGE || 'production' }}
       - name: Push build to deploy branch
         # Adds a new commit on top of the existing deploy branch (never force-push:
         # Hostinger pulls this branch and needs a fast-forward history).

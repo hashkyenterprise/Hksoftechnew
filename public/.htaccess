@@ -1,5 +1,19 @@
 ErrorDocument 404 /404.html
 Options -Indexes
+
+# One canonical host: www.hksoftech.com -> hksoftech.com (HTTPS is forced in hPanel).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.hksoftech\.com$ [NC]
+  RewriteRule ^(.*)$ https://hksoftech.com/$1 [R=301,L]
+</IfModule>
+
+# Old URLs from earlier versions of the site -> closest new page.
+RedirectMatch 301 ^/(case-studies|case-study|portfolio|projects)/?$ /work/
+RedirectMatch 301 ^/(about-us|process|our-process)/?$ /about/
+RedirectMatch 301 ^/(contact-us|book|book-a-call|consultation)/?$ /contact/
+RedirectMatch 301 ^/(technologies|our-services)/?$ /services/
+RedirectMatch 301 ^/index\.html$ /
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
