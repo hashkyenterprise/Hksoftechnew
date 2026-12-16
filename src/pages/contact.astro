@@ -5,6 +5,8 @@ import { breadcrumbSchema } from '../data/schema';
 import { SITE } from '../data/site';
 import { hubs } from '../data/services';
 import Email from '../components/Email.astro';
+// Cloudflare Turnstile site key (public by design; the secret lives only in the lead Worker).
+const TURNSTILE_SITEKEY = '0x4AAAAAAGx7eXnIOISmehMj';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact/' }];
 ---
 <Base
@@ -20,19 +22,23 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact/
     </div>
   </section>
   <div class="wrap content contact-grid">
-    <form id="contact-form" class="form" action="/contact/" method="get">
-      <label>Name<input name="name" required autocomplete="name" /></label>
-      <label>Work email<input name="email" type="email" required autocomplete="email" /></label>
-      <label>Company<input name="company" autocomplete="organization" /></label>
+    <form id="contact-form" class="form" action="/api/lead" method="post" novalidate>
+      <label>Name<input name="name" required maxlength="120" autocomplete="name" /></label>
+      <label>Work email<input name="email" type="email" required maxlength="200" autocomplete="email" /></label>
+      <label>Company<input name="company" maxlength="160" autocomplete="organization" /></label>
       <label>What do you need help with?
         <select name="service">
           {hubs.map((h) => <option>{h.name}</option>)}
           <option>Not sure yet</option>
         </select>
       </label>
-      <label>Tell us about the project<textarea name="message" rows="5" required></textarea></label>
+      <label>Tell us about the project<textarea name="message" rows="5" required maxlength="5000"></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <input type="hidden" name="page" value="/contact/" />
+      <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY} data-size="flexible"></div>
       <button class="btn" type="submit">Send message</button>
-      <p class="muted small">Sending opens your email app with the message filled in.</p>
+      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      <p class="muted small">We reply by email to set up a call. Your details are used only to answer your enquiry.</p>
     </form>
     <aside class="contact-side">
       <h2 class="h3">Prefer email?</h2>
@@ -47,15 +53,30 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact/
       </ol>
     </aside>
   </div>
-  <script is:inline define:vars={{ enc: SITE.emailEncoded }}>
-    const form = document.getElementById('contact-form');
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const d = new FormData(form);
-      const subject = `Project enquiry: ${d.get('service')} (${d.get('company') || d.get('name')})`;
-      const body = `Name: ${d.get('name')}\nEmail: ${d.get('email')}\nCompany: ${d.get('company')}\nService: ${d.get('service')}\n\n${d.get('message')}`;
-      const email = atob(enc).split('').reverse().join('');
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    });
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script is:inline>
+    (() => {
+      const form = document.getElementById('contact-form');
+      const status = document.getElementById('form-status');
+      const btn = form.querySelector('button[type=submit]');
+      const ref = new URLSearchParams(location.search).get('from');
+      if (ref) form.page.value = ref.slice(0, 300);
+      if (location.search.includes('error=1')) status.textContent = 'Something went wrong. Please try again, or use the email link on this page.';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const data = Object.fromEntries(new FormData(form).entries());
+        if (!data['cf-turnstile-response']) { status.textContent = 'Please wait a moment for the spam check to finish, then send again.'; return; }
+        btn.disabled = true; status.textContent = 'Sending...';
+        try {
+          const r = await fetch('/api/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+          const d = await r.json().catch(() => ({}));
+          if (r.ok && d.ok) { location.href = '/thank-you/'; return; }
+          status.textContent = d.error || 'Something went wrong. Please try again.';
+        } catch { status.textContent = 'Network error. Please check your connection and try again.'; }
+        btn.disabled = false;
+        if (window.turnstile) window.turnstile.reset();
+      });
+    })();
   </script>
 </Base>

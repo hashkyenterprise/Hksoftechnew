@@ -27,7 +27,7 @@ const schema = {
   genre: w.sector,
 };
 ---
-<Base title={`${w.title} | Case study`} description={w.summary} schema={[schema, breadcrumbSchema(crumbs)]}>
+<Base title={(`${w.title} | Case study`).length <= 60 ? `${w.title} | Case study` : w.title} description={w.summary} schema={[schema, breadcrumbSchema(crumbs)]}>
   <section class="page-hero dark">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />

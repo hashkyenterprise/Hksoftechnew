@@ -127,7 +127,7 @@ export const hubs: Hub[] = [
     slug: 'automation',
     blurb: 'n8n and Make workflows that remove repetitive work across your tools.',
     name: 'Automation',
-    title: 'AI Automation Agency: n8n, Make & Workflow Automation | HK Softech',
+    title: 'AI Automation Agency: n8n, Make & Workflows | HK Softech',
     description:
       'AI automation agency for growing teams. We connect your tools with n8n and Make, remove repetitive work and add AI where judgment is needed.',
     h1: 'AI automation agency',
@@ -305,7 +305,7 @@ export const hubs: Hub[] = [
     slug: 'gtm',
     blurb: 'Target lists, AI research and outbound that fills your pipeline.',
     name: 'GTM services',
-    title: 'Go-to-Market Agency for B2B: Outbound, GTM Engineering | HK Softech',
+    title: 'B2B Go-to-Market Agency: Outbound & GTM Engineering',
     description:
       'Go-to-market services for B2B companies: ideal customer profile, outbound lead generation, GTM engineering and CRM systems that turn research into pipeline.',
     h1: 'Go-to-market services for B2B',

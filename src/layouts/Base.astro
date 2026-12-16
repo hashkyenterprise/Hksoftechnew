@@ -10,8 +10,9 @@ interface Props {
   schema?: Record<string, unknown>[];
   ogType?: string;
   noCanonical?: boolean;
+  noindex?: boolean;
 }
-const { title, description, schema = [], ogType = 'website', noCanonical = false } = Astro.props;
+const { title, description, schema = [], ogType = 'website', noCanonical = false, noindex = false } = Astro.props;
 const p = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
 const canonical = new URL(p, SITE.url).href;
 const org = {
@@ -21,6 +22,7 @@ const org = {
   name: SITE.name,
   url: SITE.url,
   description: SITE.tagline,
+  areaServed: 'Worldwide',
   founder: { '@type': 'Person', name: SITE.founder },
   address: { '@type': 'PostalAddress', streetAddress: SITE.address.street, addressLocality: SITE.address.city, addressCountry: SITE.address.country },
 };
@@ -34,7 +36,7 @@ const graph = [org, ...schema];
     <title>{title}</title>
     <meta name="description" content={description} />
     {!noCanonical && <link rel="canonical" href={canonical} />}
-    {!SITE.isProduction && <meta name="robots" content="noindex, nofollow" />}
+    {(!SITE.isProduction || noindex) && <meta name="robots" content={SITE.isProduction ? 'noindex, follow' : 'noindex, nofollow'} />}
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

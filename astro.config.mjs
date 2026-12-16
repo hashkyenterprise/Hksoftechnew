@@ -6,5 +6,5 @@ export default defineConfig({
   site: 'https://hksoftech.com',
   trailingSlash: 'always',
   build: { format: 'directory' },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/thank-you/') })],
 });
