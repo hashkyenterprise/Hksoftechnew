@@ -48,7 +48,7 @@ Who builds it affects both cost and speed: freelancers, an in-house team, or an 
 
 ## Phase the build to protect your budget
 
-1. **Prototype:** a clickable product with realistic data to test the workflow with real users and investors. Several of our [healthcare](/industries/healthcare/) and [field service](/industries/field-services/) projects started this way.
+1. **Prototype:** a clickable product with realistic data to test the workflow with real users and investors. Several of our [healthcare](/industries/healthcare/) and [field service](/industries/field-services/) projects started this way. If yours was built with an AI tool such as Lovable or Bolt, read [how to take an AI-built prototype to production](/blog/ai-prototype-to-production/) before launch.
 2. **MVP:** the core workflow working end to end for first paying customers, with simple billing. See [how much it costs to build an MVP](/blog/mvp-cost-factors/).
 3. **Scale:** self-serve onboarding, full billing, integrations, admin tools and security work, driven by what paying customers ask for.
 

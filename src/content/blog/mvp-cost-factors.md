@@ -54,3 +54,5 @@ Freelancers, agencies and in-house teams have different rates and different leve
 - A working product in users' hands, not just a demo
 - Basic analytics to see what users do
 - Documentation, so another team could continue the work
+
+Already have a prototype built with an AI app builder? See [how to take a Lovable or Bolt prototype to production](/blog/ai-prototype-to-production/).
