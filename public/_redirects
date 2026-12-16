@@ -1,0 +1,28 @@
+# Cloudflare Pages: old URLs from earlier versions of the site -> closest new page.
+# (www -> hksoftech.com is a Cloudflare Redirect Rule; _redirects can't match hosts.)
+/case-studies   /work/      301
+/case-studies/  /work/      301
+/case-study     /work/      301
+/case-study/    /work/      301
+/portfolio      /work/      301
+/portfolio/     /work/      301
+/projects       /work/      301
+/projects/      /work/      301
+/about-us       /about/     301
+/about-us/      /about/     301
+/process        /about/     301
+/process/       /about/     301
+/our-process    /about/     301
+/our-process/   /about/     301
+/contact-us     /contact/   301
+/contact-us/    /contact/   301
+/book           /contact/   301
+/book/          /contact/   301
+/book-a-call    /contact/   301
+/book-a-call/   /contact/   301
+/consultation   /contact/   301
+/consultation/  /contact/   301
+/technologies   /services/  301
+/technologies/  /services/  301
+/our-services   /services/  301
+/our-services/  /services/  301
