@@ -47,6 +47,7 @@ These are non-negotiable, and a good partner will agree without hesitation:
 - Speak to the people who will actually work on your project, not only the sales lead.
 - Ask how they test, review code and deploy.
 - Run a small paid first task before signing a large contract.
+- Hiring for an AI project specifically? See [how to choose an AI development company](/blog/choose-ai-development-company/).
 
 ## 5. Set the working rhythm
 

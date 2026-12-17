@@ -52,3 +52,5 @@ Agents run somewhere: an automation platform such as n8n, a cloud function or yo
 4. Decide where a human must approve before anything happens.
 
 With those four answers, any competent team can give you a realistic, written estimate rather than a guess.
+
+Comparing vendors for the build? Use our checklist on [how to choose an AI development company](/blog/choose-ai-development-company/).
