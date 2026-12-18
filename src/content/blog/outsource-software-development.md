@@ -30,7 +30,7 @@ Be clear which one you need, because the best partner differs for each.
 | Time and materials | Evolving products | Budget drift without weekly visibility |
 | Dedicated team | Long-term capacity | Management overhead on your side |
 
-A common, low-risk path: a short, fixed-price discovery or prototype first, then time and materials once you trust the team.
+A common, low-risk path: a short, fixed-price discovery or prototype first, then time and materials once you trust the team. Our [fixed price vs time and materials guide](/blog/fixed-price-vs-time-and-materials/) goes deeper, including capped and milestone-based contracts.
 
 ## 3. Protect your ownership from day one
 
