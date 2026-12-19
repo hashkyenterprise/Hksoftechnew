@@ -17,6 +17,8 @@ export type Page = {
   sections: Section[];
   tools?: string[];
   faq: FAQ[];
+  work?: string[]; // slugs from work.ts shown as case-study cards
+  workHeading?: string;
 };
 
 export type Hub = Page & { subs: Page[]; plannedSubs?: string[]; blurb: string };

@@ -299,6 +299,76 @@ export const extraSubs: Record<string, Page[]> = {
         },
       ],
     },
+    {
+      slug: 'prototype-to-production',
+      name: 'Prototype to production',
+      title: 'Lovable & Bolt Prototype to Production Service | HK Softech',
+      description:
+        'We audit and harden apps built with Lovable, Bolt, v0 and other AI builders: security, data model, tests and deployment, so your prototype is safe to launch.',
+      h1: 'Take your AI-built prototype to production',
+      intro:
+        'You built a working app with Lovable, Bolt or v0 and people like it. Before real customers and real data arrive, it needs the parts AI builders skip: access rules, a sound data model, tests, monitoring and a deployment you own. We add them and keep what already works.',
+      answer:
+        'HK Softech turns prototypes built with AI app builders into production software. We audit the code and database, fix security gaps such as missing row-level security, move sensitive logic to the server, add tests, backups and monitoring, and deploy from a GitHub repository you own. We keep the interface your users already know and rebuild only what has to be trusted.',
+      sections: [
+        {
+          heading: 'Signs your prototype needs this',
+          items: [
+            'You are about to invite paying customers or store personal data',
+            'Small changes in the builder keep breaking unrelated screens',
+            'You are not sure whether one user can see another user’s data',
+            'Payments, permissions or integrations run in the browser',
+            'The code, database or domain are not in accounts your company owns',
+          ],
+        },
+        {
+          heading: 'What we do',
+          items: [
+            'Ownership first: code moved to your GitHub, accounts moved to your company, exposed keys rotated',
+            'Audit report in plain language: data access, secrets, data model, auth, code structure and error handling, each marked keep, harden or rebuild',
+            'Security hardening: row-level security or server-side checks on every table and endpoint, tested as an outsider and as another customer',
+            'Backend work: payments, permissions and integrations moved to server-side functions or an API',
+            'Production basics: staging environment, automated tests on critical paths, backups with a tested restore, error tracking and rate limiting',
+            'A clear handover, so you can keep building in the AI tool, with developers, or both',
+          ],
+        },
+        {
+          heading: 'Why work with us on this',
+          body:
+            'Interactive prototypes are a large part of our work: most of the products in our portfolio began as clickable builds with realistic data, made to test a workflow before the full backend. Our own website made the same move, from Lovable to a hand-maintained codebase on GitHub. We know which parts of an AI-built app are worth keeping, and which parts must be rebuilt before launch.',
+        },
+        {
+          heading: 'How it works',
+          items: [
+            'Free 30-minute call: share the app link and tell us who will use it',
+            'Fixed-price audit: a written report and a plan with a quote for the fixes',
+            'Hardening and launch in weekly cycles, with a working demo each week',
+            'Optional ongoing support once you are live',
+          ],
+        },
+      ],
+      tools: ['Lovable', 'Bolt', 'v0', 'Supabase', 'React', 'TypeScript', 'PostgreSQL', 'GitHub', 'Cloudflare'],
+      work: ['field-service-management-saas', 'home-care-operations-suite', 'client-visits-billing-portal'],
+      workHeading: 'Prototypes we have built',
+      faq: [
+        {
+          q: 'Do you rebuild the whole app?',
+          a: 'Rarely. Most AI-built apps have an interface worth keeping. We harden the backend and rebuild only what must be trusted, such as payments, permissions and integrations. A full rebuild is recommended only when the data model is wrong or the code cannot be changed safely.',
+        },
+        {
+          q: 'Can we keep using Lovable or Bolt after you are done?',
+          a: 'Yes. With the code in GitHub and changes reviewed before they go live, you can keep using the builder for interface work. Some teams switch to a conventional developer workflow once they have paying customers.',
+        },
+        {
+          q: 'How long does it take?',
+          a: 'The audit takes days, not weeks. The fixes depend on what it finds: a small app with a sound data model may need a few weeks; an app with many roles, payments or sensitive data needs more.',
+        },
+        {
+          q: 'Which builders do you work with?',
+          a: 'Lovable, Bolt, v0 and similar tools, and apps generated with AI coding assistants. Most use React with a hosted database such as Supabase, which we work with daily.',
+        },
+      ],
+    },
   ],
   gtm: [
     {

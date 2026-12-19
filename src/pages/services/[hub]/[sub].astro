@@ -2,6 +2,7 @@
 import ServicePage from '../../../components/ServicePage.astro';
 import { hubs, type Hub, type Page } from '../../../data/services';
 import { getCollection } from 'astro:content';
+import { work, SHOW_CLIENT_NAMES } from '../../../data/work';
 
 export function getStaticPaths() {
   return hubs.flatMap((hub) =>
@@ -20,5 +21,10 @@ const related = [
   ...posts.map((p) => ({ title: p.data.title, href: `/blog/${p.id}/` })),
   { title: `All ${hub.name.toLowerCase()}`, href: `/services/${hub.slug}/` },
 ];
+const caseStudies = (sub.work ?? []).map((slug) => {
+  const w = work.find((x) => x.slug === slug);
+  if (!w) throw new Error(`Unknown case study ${slug} on ${sub.slug}`);
+  return { title: w.title, href: `/work/${w.slug}/`, text: w.summary, tag: [SHOW_CLIENT_NAMES && w.client, w.kind].filter(Boolean).join(' · ') };
+});
 ---
-<ServicePage page={sub} crumbs={crumbs} related={related} />
+<ServicePage page={sub} crumbs={crumbs} related={related} caseStudies={caseStudies} caseStudiesHeading={sub.workHeading} />

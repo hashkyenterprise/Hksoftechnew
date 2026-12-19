@@ -15,8 +15,9 @@ interface Props {
   related?: { title: string; href: string }[];
   childrenHeading?: string;
   caseStudies?: { title: string; href: string; text: string; tag: string }[];
+  caseStudiesHeading?: string;
 }
-const { page, crumbs, children = [], planned = [], related = [], caseStudies = [], childrenHeading = 'Services in this area' } = Astro.props;
+const { page, crumbs, children = [], planned = [], related = [], caseStudies = [], caseStudiesHeading = 'Projects we have delivered in this sector', childrenHeading = 'Services in this area' } = Astro.props;
 const path = crumbs[crumbs.length - 1].href;
 ---
 <Base
@@ -78,7 +79,7 @@ const path = crumbs[crumbs.length - 1].href;
 
     {caseStudies.length > 0 && (
       <section>
-        <h2>Projects we have delivered in this sector</h2>
+        <h2>{caseStudiesHeading}</h2>
         <div class="cards">
           {caseStudies.map((c) => (
             <a class="card" href={c.href}>
