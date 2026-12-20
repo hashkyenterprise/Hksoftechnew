@@ -40,4 +40,4 @@ GTM engineering pays off when a team already knows who it sells to and what mess
 
 ## Getting started
 
-Start with one workflow that saves the most manual time, often account research before outreach. Measure replies and meetings for a few weeks, then add the next workflow. Small, measured steps beat a large system nobody trusts.
+Start with one workflow that saves the most manual time, often [AI account research before outreach](/services/ai-development/ai-lead-research/). Measure replies and meetings for a few weeks, then add the next workflow. Small, measured steps beat a large system nobody trusts.

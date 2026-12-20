@@ -112,6 +112,70 @@ export const extraSubs: Record<string, Page[]> = {
         },
       ],
     },
+    {
+      slug: 'ai-lead-research',
+      name: 'AI lead research & qualification',
+      title: 'AI Lead Research & Qualification Agents for B2B | HK Softech',
+      description:
+        'AI agents that research every new lead or target account, score it against your ideal customer profile and write a sourced brief into your CRM, with human review built in.',
+      h1: 'AI lead research and qualification',
+      intro:
+        'Reps lose hours every week reading websites, LinkedIn pages and news before they can decide whether a lead is worth a call. We build AI workflows that do that research for every lead, score it against your ideal customer profile and put a short, sourced brief in your CRM before a rep opens the record.',
+      answer:
+        'An AI lead research and qualification workflow takes each new inbound lead or target account, gathers live information from sources such as the company website, your data provider and public news, has a language model summarize it with a source link for every claim, scores the fit against your rules, and writes the result to your CRM. Low-confidence or high-value records go to a person for review. HK Softech builds these workflows in n8n, Make or code, on your own accounts.',
+      sections: [
+        {
+          heading: 'What the workflow does',
+          items: [
+            'Triggers when a lead fills in a form, a list is imported, or an account is added to a target list',
+            'Pulls verified firmographics and contacts from your data provider, never from the model’s memory',
+            'Reads the company’s website and recent public news, then summarizes what the company does, who it sells to and any buying signals',
+            'Scores fit against your ideal customer profile using rules you can read and change, not a black box',
+            'Writes a short brief, the score and the reasons into the CRM record and notifies the owning rep',
+            'Routes hot inbound leads for an instant reply and a meeting link, and low-fit leads to nurture',
+          ],
+        },
+        {
+          heading: 'Built to be trusted',
+          body:
+            'Language models will invent a plausible funding round or a contact’s email if you let them. Our workflows fetch real data first and only ask the model to summarize it, attach a source link to every claim and check that the link works, and never let the model produce contact details. Records with missing sources, stale data or low confidence go to a review queue. Every run is logged, so you can see what was researched, from where and why a lead was scored the way it was.',
+        },
+        {
+          heading: 'Where a person stays in the loop',
+          items: [
+            'Reviewing briefs for your most valuable accounts before outreach',
+            'Approving any message before it is sent; the workflow drafts, people send',
+            'Handling ambiguous replies, objections and anything that looks like an opt-out',
+            'Changing the scoring rules as you learn which leads actually close',
+          ],
+        },
+        {
+          heading: 'Data and compliance',
+          body:
+            'Prospect research uses business information, which is still personal data under laws such as GDPR when it names a person. We keep data in accounts you own, send only what each step needs to the model provider, and design outreach to follow the rules of the markets you sell into, including a clear way to opt out. Our working-with-us page explains how we handle data by region.',
+        },
+        process,
+      ],
+      tools: ['n8n', 'Make', 'HubSpot', 'Salesforce', 'Apollo', 'Clay', 'OpenAI', 'Anthropic Claude'],
+      faq: [
+        {
+          q: 'Will this replace our SDRs?',
+          a: 'No. It removes the research and data entry so reps spend their time on conversations. Writing to important prospects, handling objections and judging fit on a call still need a person.',
+        },
+        {
+          q: 'How do you stop the AI making things up?',
+          a: 'The model never answers from memory. It only summarizes pages and data the workflow has just fetched, every claim carries a source link that is checked, and anything unsourced or low-confidence goes to a review queue instead of the CRM.',
+        },
+        {
+          q: 'Do we need Clay for this?',
+          a: 'No. Clay is a good tool for exploring lists, and we can build around it. For research you run every week at volume, a workflow that calls your data provider and model directly is often cheaper and easier to own.',
+        },
+        {
+          q: 'Which CRMs do you support?',
+          a: 'HubSpot and Salesforce most often, and any CRM with an API. We map fields in a versioned config so a renamed CRM field cannot silently break the workflow.',
+        },
+      ],
+    },
   ],
   automation: [
     {

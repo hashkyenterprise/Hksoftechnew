@@ -53,6 +53,8 @@ Browser-extension tools such as Lusha find emails and phone numbers for a person
 For teams with steady volume, a custom workflow in [n8n](/services/automation/n8n/) or [Make](/services/automation/make/) can do what Clay does for your specific use case: pull a list, call one or two enrichment APIs directly, run an AI step to research or score each account, and write clean records to your CRM.
 
 **Choose it if:** you run the same enrichment every week, want to pay data providers directly, and want the logic documented and owned by your company.
+See what such a workflow looks like on our [AI lead research and qualification](/services/ai-development/ai-lead-research/) page.
+
 **Watch out for:** it needs to be built properly, with deduplication, error handling and rate limits, and someone to maintain it. Exploring new list ideas is still faster in Clay.
 
 ## How to choose in five minutes
