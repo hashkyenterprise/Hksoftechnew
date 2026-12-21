@@ -20,7 +20,7 @@ Start by counting the distinct jobs the product does and the user roles involved
 
 ## 2. Multi-tenancy
 
-SaaS serves many customer organizations from one system, each with its own users and data. That separation must be designed in from the start: data isolation, per-tenant settings, and sometimes per-tenant branding (white-label). Retrofitting it later is expensive.
+SaaS serves many customer organizations from one system, each with its own users and data. That separation must be designed in from the start: data isolation, per-tenant settings, and sometimes per-tenant branding (white-label). Retrofitting it later is expensive. Our guide to [multi-tenant SaaS architecture](/blog/multi-tenant-saas-architecture/) explains the options.
 
 ## 3. Accounts, teams and permissions
 
