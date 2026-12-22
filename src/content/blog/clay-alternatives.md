@@ -57,6 +57,8 @@ See what such a workflow looks like on our [AI lead research and qualification](
 
 **Watch out for:** it needs to be built properly, with deduplication, error handling and rate limits, and someone to maintain it. Exploring new list ideas is still faster in Clay.
 
+For a head-to-head of the three biggest names, see [Clay vs ZoomInfo vs Cognism](/blog/clay-vs-zoominfo-vs-cognism/).
+
 ## How to choose in five minutes
 
 1. **Need a list and outreach in one place?** Apollo.
