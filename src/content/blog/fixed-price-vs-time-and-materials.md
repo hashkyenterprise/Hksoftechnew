@@ -50,7 +50,7 @@ T&M has the opposite risk: without discipline, work expands to fill the budget. 
 
 **3. Fixed price per milestone.** The project is split into phases, each with its own price and acceptance criteria. You can stop after any phase. This suits buyers who need firm numbers for approval but expect the later phases to change.
 
-**4. Monthly retainer.** For ongoing work, a fixed monthly amount buys a set capacity of hours. It is predictable for you and lets the team plan.
+**4. Monthly retainer.** For ongoing work, a fixed monthly amount buys a set capacity of hours. It is predictable for you and lets the team plan. For a full comparison, see [dedicated team vs fixed price](/blog/dedicated-team-vs-fixed-price/).
 
 ## Contract clauses that protect you, whichever model you pick
 
