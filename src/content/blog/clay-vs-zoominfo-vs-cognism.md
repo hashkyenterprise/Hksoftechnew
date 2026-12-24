@@ -69,4 +69,4 @@ If you prospect in Europe, personal data rules such as GDPR apply even to busine
 
 ## The tool is the smaller decision
 
-Data quality depends far more on the process around the tool: a clear ideal customer profile, verification before sending, deduplication and a CRM that stays clean. That process is what [GTM engineering](/blog/what-is-gtm-engineering/) is about. If you want help choosing or setting up your data stack, see our [GTM engineering service](/services/gtm/gtm-engineering/) or request a free call.
+Data quality depends far more on the process around the tool: a clear ideal customer profile, verification before sending, [sending domains set up for deliverability](/blog/cold-email-deliverability-spf-dkim-dmarc/), deduplication and a CRM that stays clean. That process is what [GTM engineering](/blog/what-is-gtm-engineering/) is about. If you want help choosing or setting up your data stack, see our [GTM engineering service](/services/gtm/gtm-engineering/) or request a free call.
