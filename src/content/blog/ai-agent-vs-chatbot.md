@@ -43,3 +43,5 @@ Many good systems combine all three: automation for the predictable steps, an ag
 - Require human approval before anything is sent to a customer or money moves.
 - Log every step so you can see what the agent did and why.
 - Test with real examples and re-run the tests whenever prompts or models change.
+
+For concrete examples in sales, see [9 AI agent use cases for sales teams](/blog/ai-agent-use-cases-for-sales/).
