@@ -433,6 +433,77 @@ export const extraSubs: Record<string, Page[]> = {
         },
       ],
     },
+    {
+      slug: 'patient-observation-software',
+      name: 'Patient observation software',
+      title: 'Patient Safety Observation Software Development | HK Softech',
+      description:
+        'Custom patient safety observation software for behavioral health: timed rounds, 1:1 observation, missed-check alerts, audit-ready reports and multi-facility, white-label SaaS.',
+      h1: 'Patient safety observation software for behavioral health',
+      intro:
+        'Timed safety checks are among the most frequent and most scrutinized tasks on a behavioral health unit, yet many hospitals still record them on paper. We build observation software that makes every round visible as it happens, flags late or missed checks, and produces audit-ready records without retyping.',
+      answer:
+        'Patient safety observation software replaces paper observation sheets in behavioral health and psychiatric units. Staff record each check on a phone or tablet, the system tracks timing for every patient by observation level, supervisors see overdue checks immediately, and reports for audits are generated from the same data. HK Softech has built this as a multi-tenant, white-label platform, so one product can serve several hospitals with isolated data.',
+      sections: [
+        {
+          heading: 'What paper observation sheets get wrong',
+          items: [
+            'A late or missed check is only discovered after the shift, if at all',
+            'Handwriting, initials and times are hard to read and easy to fill in after the fact',
+            'Supervisors cannot see the whole unit’s status without walking the floor',
+            'Audits and incident reviews mean pulling and reading stacks of forms',
+          ],
+        },
+        {
+          heading: 'What we build',
+          items: [
+            'Observation workflows by level, such as 5-minute checks, 15-minute rounds and continuous one-to-one (1:1) observation',
+            'Fast mobile check entry: patient location, behavior and status in a few taps',
+            'Live unit board showing each patient’s next check due, with alerts for anything overdue',
+            'Role-based views for nurses, technicians, supervisors and administrators',
+            'Handover of observation assignments between staff and shifts',
+            'Reports for compliance reviews and incident investigations, exportable without retyping',
+            'Multi-tenant and white-label setup for vendors selling to several facilities',
+          ],
+        },
+        {
+          heading: 'Built around policy, not just screens',
+          body:
+            'Observation levels, check intervals and documentation rules differ between organizations and are set in each hospital’s own policy. Accreditation bodies such as The Joint Commission expect high-risk patients in units with ligature risks to be on continuous 1:1 observation by qualified staff. The software should make those rules configurable per facility and enforce them, rather than hard-code one hospital’s policy.',
+        },
+        {
+          heading: 'Buy or build?',
+          body:
+            'If an existing observation product fits your workflow and integrations, buying is usually faster. Custom development makes sense when you are a health-tech company building your own product to sell, when you need the observation data inside your own platform or EHR workflow, or when off-the-shelf tools cannot follow your policies. We start with a clickable prototype using fictional data, so clinical staff can test the workflow before anything is built underneath.',
+        },
+        {
+          heading: 'Privacy and security',
+          body:
+            'Observation records are health data. We build with role-based access, audit logs of every change, encryption and hosting in the region you choose, designed for the rules of your market such as HIPAA in the United States or GDPR in Europe. Formal compliance also depends on your hosting agreements and policies, and we say so in writing at the start.',
+        },
+      ],
+      tools: ['React', 'TypeScript', 'PostgreSQL', 'Role-based access control', 'Multi-tenant architecture', 'Progressive web apps'],
+      work: ['behavioral-health-observation-platform'],
+      workHeading: 'Observation platform we have built',
+      faq: [
+        {
+          q: 'Does it work on phones and tablets?',
+          a: 'Yes. Staff record checks on mobile devices as they walk the unit. It can run as a mobile-friendly web app or be packaged for managed hospital devices.',
+        },
+        {
+          q: 'Can it serve several hospitals?',
+          a: 'Yes. The platform we built is multi-tenant: each hospital has its own users, settings and isolated data, and the product can carry each operator’s brand.',
+        },
+        {
+          q: 'Can it connect to our EHR?',
+          a: 'Often, depending on what the EHR exposes. Many support standards such as HL7 FHIR or vendor APIs. We confirm what is possible during scoping before promising an integration.',
+        },
+        {
+          q: 'Can we try the workflow before committing?',
+          a: 'Yes. We usually start with a clickable prototype with fictional patients, so nurses and supervisors can test it on the unit and give feedback before the full build.',
+        },
+      ],
+    },
   ],
   gtm: [
     {

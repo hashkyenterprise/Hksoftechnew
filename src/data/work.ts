@@ -51,7 +51,7 @@ export const work: Work[] = [
     ],
     roles: ['Administrator', 'Nurse', 'Technician', 'Supervisor'],
     stack: ['React', 'TypeScript', 'Role-based access control', 'Multi-tenant architecture'],
-    services: [SAAS, AUTO],
+    services: [{ label: 'Patient observation software', href: '/services/software-development/patient-observation-software/' }, SAAS, AUTO],
   },
   {
     slug: 'home-care-operations-suite',

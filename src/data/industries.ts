@@ -257,6 +257,8 @@ export const industries: Industry[] = [
     ],
     work: ['behavioral-health-observation-platform', 'home-care-operations-suite', 'client-visits-billing-portal', 'payments-review-desk'],
     reading: [
+      { title: 'Patient safety observation software', href: '/services/software-development/patient-observation-software/' },
+      { title: 'What is multi-tenant SaaS architecture?', href: '/blog/multi-tenant-saas-architecture/' },
       { title: 'What drives the cost of building an AI agent?', href: '/blog/ai-agent-cost-drivers/' },
       { title: 'How much does SaaS development cost?', href: '/blog/saas-development-cost/' },
     ],
