@@ -272,6 +272,73 @@ export const extraSubs: Record<string, Page[]> = {
         },
       ],
     },
+    {
+      slug: 'client-onboarding-automation',
+      name: 'Client onboarding automation',
+      title: 'Client Onboarding Automation for Agencies & Firms | HK Softech',
+      description:
+        'Automate client onboarding from signed contract to kickoff: welcome emails, intake forms, project setup, folders, invoices and reminders, with a person still in the loop.',
+      h1: 'Client onboarding automation',
+      intro:
+        'The weeks after a client signs decide whether they trust you. When onboarding depends on someone remembering every step, welcome emails go out late, folders are missing and the kickoff slips. We automate the repeatable steps, so every client gets the same fast, complete start and your team spends its time on the human parts.',
+      answer:
+        'Client onboarding automation connects the tools you already use, such as your e-signature tool, CRM, project management, accounting and email, so that a signed contract automatically triggers the welcome email, intake form, project and folder setup, first invoice and kickoff scheduling. HK Softech builds these workflows in n8n, Make or Zapier, with alerts when a client stalls and a named person who checks in during the first week.',
+      sections: [
+        {
+          heading: 'Signs your onboarding needs automating',
+          items: [
+            'New clients wait hours or days for a welcome email and next steps',
+            'Each account manager onboards differently, so clients get different experiences',
+            'Someone copies the same details into the CRM, project tool, accounting and shared drive',
+            'Kickoffs are delayed because intake information arrives late or incomplete',
+            'Nobody notices when a client has not returned a form or booked a call',
+          ],
+        },
+        {
+          heading: 'A typical onboarding workflow we build',
+          items: [
+            'Trigger on the fully signed contract or a closed-won deal, not on "sent", so onboarding never starts early',
+            'Personal welcome email within minutes, naming the account manager, with the intake form and a booking link',
+            'Project created from a template that matches the service or tier, with owners and due dates already assigned',
+            'Shared folders, client portal access and the first invoice created automatically',
+            'Team notified in Slack or Teams; approvals for large accounts routed in parallel, not one after another',
+            'Kickoff invite sent once intake is complete, with reminders and an alert to the account manager if the client goes quiet',
+          ],
+        },
+        {
+          heading: 'What stays human',
+          body:
+            'Automation should make the first week feel more personal, not less. The welcome comes from a real person’s name and inbox, the account manager gets a task to call the client in the first days, and anything unusual, such as a custom contract term, pauses the workflow for a person to review.',
+        },
+        {
+          heading: 'Built to be reliable',
+          items: [
+            'Field mapping kept in one place and tested, because wrong mapping is the most common failure',
+            'Tested end to end with test records, including missed intakes and clients who never book',
+            'Error alerts to a named owner, and a log of every client’s onboarding steps',
+            'Documentation of each workflow, so your team can change it later',
+          ],
+        },
+        process,
+      ],
+      tools: ['n8n', 'Make', 'Zapier', 'HubSpot', 'DocuSign', 'PandaDoc', 'ClickUp', 'Asana', 'Google Workspace', 'Microsoft 365', 'QuickBooks', 'Xero', 'Slack'],
+      work: ['hr-consultancy-client-portal'],
+      workHeading: 'Related project: a client portal with onboarding',
+      faq: [
+        {
+          q: 'Which tools can you connect?',
+          a: 'Most modern e-signature, CRM, project management, accounting, storage and messaging tools, through their APIs or the integrations in n8n, Make or Zapier. We confirm each one during scoping.',
+        },
+        {
+          q: 'Do we need a client portal?',
+          a: 'Not always. Many firms start with automated emails, forms and shared folders. A portal makes sense when clients exchange documents and status updates with you often, as in our project for an HR and employment law consultancy.',
+        },
+        {
+          q: 'How long does it take to build?',
+          a: 'A standard onboarding flow across a few tools is usually days to a couple of weeks, depending on how many service types and approval rules you have.',
+        },
+      ],
+    },
   ],
   'software-development': [
     {

@@ -103,6 +103,10 @@ export const industries: Industry[] = [
       { hub: 'gtm', sub: 'outbound-lead-generation' },
     ],
     work: ['hr-consultancy-client-portal'],
+    reading: [
+      { title: 'Client onboarding automation', href: '/services/automation/client-onboarding-automation/' },
+      { title: 'How much does workflow automation cost?', href: '/blog/workflow-automation-cost/' },
+    ],
     faq: [
       {
         q: 'Is it safe to use AI with confidential client data?',
