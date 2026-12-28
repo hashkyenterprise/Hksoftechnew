@@ -64,3 +64,5 @@ Both report well on pipeline and activity. HubSpot's reports are easier to build
 - **Already on one and unhappy:** fix the process and data first. Most "wrong CRM" problems are setup problems, and a migration will not fix them.
 
 We set up and automate both. Our [CRM and HubSpot automation](/services/automation/crm-automation/) service cleans data and removes manual admin, and our [RevOps consulting](/services/gtm/revops/) helps you choose and design the system before you commit.
+
+Already on HubSpot? See [12 HubSpot automation examples for B2B teams](/blog/hubspot-automation-examples/).
