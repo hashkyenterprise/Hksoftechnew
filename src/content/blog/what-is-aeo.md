@@ -40,3 +40,5 @@ AI answers are harder to track than rankings. A practical approach combines:
 ## What to avoid
 
 Mass-produced pages written only to be quoted, keyword stuffing and fake FAQs work against you. Google's spam policies apply to AI features too, and assistants increasingly favor sources that are specific, accurate and trustworthy.
+
+For the wider plan AEO fits into, see our [B2B SaaS SEO strategy](/blog/b2b-saas-seo-strategy/).
