@@ -87,7 +87,7 @@ The common pattern that works for B2B:
 
 The biggest difference between paid campaigns that produce pipeline and those that produce noise is what the platform is told counts as success.
 
-- **On Google Ads,** set up [enhanced conversions for leads](https://support.google.com/google-ads/answer/15713840), which matches hashed lead details from your website form with the outcome you later record in your CRM, or import offline conversions keyed by the click ID. Google notes that from 15 June 2026 these uploads move to its Data Manager API, so older integrations may need updating.
+- **On Google Ads,** set up [enhanced conversions for leads](https://support.google.com/google-ads/answer/15713840), which matches hashed lead details from your website form with the outcome you later record in your CRM, or import offline conversions keyed by the click ID. Google notes that from June 15, 2026 these uploads move to its Data Manager API, so older integrations may need updating.
 - **On LinkedIn,** use the Insight Tag for website conversions and the [Conversions API](https://learn.microsoft.com/en-us/linkedin/marketing/conversions/conversions-usecase) to send CRM outcomes. LinkedIn supports a qualified-lead conversion type, so campaigns can optimize toward leads your team actually accepted rather than every form fill.
 - **In your CRM,** record the source campaign of every lead and report meetings, opportunities and revenue by campaign. If your CRM is HubSpot, our list of [HubSpot automation examples](/blog/hubspot-automation-examples/) includes lead routing and source tracking workflows that make this possible.
 
