@@ -176,6 +176,82 @@ export const extraSubs: Record<string, Page[]> = {
         },
       ],
     },
+    {
+      slug: 'ai-document-processing',
+      name: 'AI document and invoice processing',
+      title: 'AI Invoice & Document Processing Automation | HK Softech',
+      description:
+        'AI document processing for invoices, forms and contracts: extract the data, validate it against your records, route exceptions to a person and post clean data to your systems.',
+      h1: 'AI document and invoice processing',
+      intro:
+        'Invoices, purchase orders, application forms and contracts still arrive as PDFs, scans and email attachments, and someone types them into the accounting system or CRM. We build workflows that read those documents, check the data against your own records, send anything doubtful to a person and post the rest automatically.',
+      answer:
+        'AI document processing uses AI models to read documents such as invoices, receipts, forms and contracts, extract the fields you need, and pass them into your systems. HK Softech builds it as a full workflow: capture from email or upload, extraction, validation rules against your records, a human review queue for exceptions, and posting to accounting, ERP or CRM with an audit trail.',
+      sections: [
+        {
+          heading: 'Documents we typically automate',
+          items: [
+            'Supplier invoices and credit notes into accounting or ERP',
+            'Receipts and expense claims',
+            'Purchase orders, delivery notes and matching against invoices',
+            'Application, intake and onboarding forms',
+            'Contracts and agreements: key dates, parties, renewal and payment terms',
+            'Bank statements and remittance advice for payment reconciliation',
+          ],
+        },
+        {
+          heading: 'How the workflow works',
+          items: [
+            'Capture: documents arrive from a shared mailbox, upload form, scanner or storage folder and are logged with a unique ID',
+            'Extraction: an AI model reads the document, including scans and photos, and returns structured fields such as supplier, dates, totals, tax and line items',
+            'Validation: rules check the result against your data, for example that the supplier exists, totals add up, tax is consistent, the purchase order matches and the invoice is not a duplicate',
+            'Review: anything that fails a rule or falls below a confidence threshold goes to a review screen with the document side by side, so a person approves or corrects it in seconds',
+            'Posting: approved data goes to QuickBooks, Xero, your ERP, CRM or database, with the original file attached and every change logged',
+          ],
+        },
+        {
+          heading: 'Why validation and review matter more than the model',
+          body:
+            'Modern AI models read documents far better than older template-based OCR, but none is perfect. In a 2025 research benchmark of invoice extraction, even the strongest models made errors on scanned documents, and bank account numbers were among the hardest fields. A workflow that posts whatever the model returns will eventually pay a wrong amount or a fraudulent bank change. So we design around checks: totals that must reconcile, suppliers and bank details that must match your records, duplicates that are blocked, and a person who approves anything unusual.',
+        },
+        {
+          heading: 'When you may not need AI extraction',
+          body:
+            'If your suppliers can send structured e-invoices, read them directly instead of extracting data from a PDF. Structured e-invoicing is spreading: the EU has adopted rules that make e-invoicing mandatory for cross-border business within the EU from July 2030, and several countries already require it domestically. We often build both paths: structured invoices go straight through, and PDFs and scans go through AI extraction and review.',
+        },
+        {
+          heading: 'Data and security',
+          items: [
+            'Models and hosting chosen for your data rules, including providers that do not train on your data and regional hosting where required',
+            'Role-based access to the review queue and an audit log of every approval and correction',
+            'Sensitive fields such as bank details flagged for extra checks before any change is accepted',
+            'Documents retained or deleted according to your retention policy',
+          ],
+        },
+        process,
+      ],
+      tools: ['OpenAI', 'Anthropic Claude', 'Google Gemini', 'Azure AI Document Intelligence', 'Google Document AI', 'n8n', 'Make', 'QuickBooks', 'Xero', 'Google Workspace', 'Microsoft 365'],
+      work: ['payments-review-desk', 'client-visits-billing-portal'],
+      workHeading: 'Related projects: billing and payment review',
+      faq: [
+        {
+          q: 'How accurate is AI invoice processing?',
+          a: 'Accuracy depends on document quality, layout variety and the fields you need. Clean digital PDFs extract very reliably; poor scans and handwritten notes less so. We measure accuracy on a sample of your real documents during scoping and set review rules so errors are caught before they reach your books.',
+        },
+        {
+          q: 'Will this replace our accounts payable team?',
+          a: 'It removes most of the typing and checking, so the team spends its time on exceptions, supplier questions and approvals. Someone still owns the process and approves anything the rules flag.',
+        },
+        {
+          q: 'Can it handle invoices in different languages and formats?',
+          a: 'Yes. Current AI models read many languages and layouts without a template per supplier, which is the main advantage over older OCR tools. We test your mix of suppliers before committing to accuracy targets.',
+        },
+        {
+          q: 'Which systems can the data go into?',
+          a: 'Accounting tools such as QuickBooks and Xero, ERPs, CRMs, spreadsheets or your own database, through their APIs or automation platforms such as n8n and Make.',
+        },
+      ],
+    },
   ],
   automation: [
     {

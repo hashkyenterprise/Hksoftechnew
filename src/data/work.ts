@@ -117,7 +117,7 @@ export const work: Work[] = [
       'Fictional seeded data so workflows could be tested safely before integration',
     ],
     stack: ['TanStack Start', 'React', 'TypeScript'],
-    services: [WEB],
+    services: [{ label: 'AI document and invoice processing', href: '/services/ai-development/ai-document-processing/' }, WEB],
   },
   {
     slug: 'hr-consultancy-client-portal',

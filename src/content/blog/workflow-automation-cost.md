@@ -53,4 +53,4 @@ If the monthly value repays the build and running costs within six to twelve mon
 
 ## Where to start
 
-The best first automations are frequent, rule-based and annoying: lead capture to CRM, [client onboarding](/services/automation/client-onboarding-automation/), invoice reminders, report generation. Our [workflow automation services](/services/automation/) start with a short audit that ranks your workflows by this calculation, so you build the profitable ones first.
+The best first automations are frequent, rule-based and annoying: lead capture to CRM, [client onboarding](/services/automation/client-onboarding-automation/), invoice reminders, report generation. If your team retypes invoices or forms, [AI document processing](/services/ai-development/ai-document-processing/) is often the fastest payback. Our [workflow automation services](/services/automation/) start with a short audit that ranks your workflows by this calculation, so you build the profitable ones first.
